@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Management Basics - BizKids Learning Path</title>
+    <link rel="stylesheet" href="learning-path.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="dashboard.html" class="logo">🚀 BizKids</a>
+        <div class="nav-right">
+          <div class="user-stats">
+            <div class="stat-item">
+              <span class="stat-icon">⚡</span>
+              <span>Level 5</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">⭐</span>
+              <span>2,450 XP</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🔥</span>
+              <span>7 Day Streak</span>
+            </div>
+          </div>
+          <div class="user-menu">
+            <div class="user-avatar" title="Profile">SK</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span class="breadcrumb-separator">›</span>
+      <span>Money Management Basics</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Path Header -->
+      <div class="path-header">
+        <h1 class="path-title">💰 Money Management Basics</h1>
+        <p class="path-description">
+          Learn the fundamentals of money, from understanding what it is to
+          earning, saving, and spending wisely. Perfect for young learners
+          starting their financial education journey!
+        </p>
+
+        <div class="path-meta">
+          <div class="meta-item">
+            <div class="meta-icon">📚</div>
+            <div class="meta-content">
+              <h3>Total Lessons</h3>
+              <p>12 Lessons</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">⏱️</div>
+            <div class="meta-content">
+              <h3>Time to Complete</h3>
+              <p>~5 Hours</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">🎯</div>
+            <div class="meta-content">
+              <h3>Difficulty</h3>
+              <p>Beginner</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">🏆</div>
+            <div class="meta-content">
+              <h3>Total XP</h3>
+              <p>1,200 XP</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Your Progress</span>
+            <span>60% Complete (6 of 12)</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" style="width: 60%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons List -->
+      <div class="lessons-container">
+        <!-- Completed Lesson -->
+        <div class="lesson-card completed" onclick="goToLesson('lesson-1')">
+          <div class="lesson-status">✓</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">💵</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 1</div>
+              <h2 class="lesson-title">What is Money?</h2>
+              <p class="lesson-description">
+                Discover what money is, why we use it, and how it helps us buy
+                things we need and want.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>15 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>5 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP earned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-action">
+            <button class="btn btn-success">✓ Completed • Review Lesson</button>
+          </div>
+        </div>
+
+        <!-- Completed Lesson -->
+        <div class="lesson-card completed" onclick="goToLesson('lesson-2')">
+          <div class="lesson-status">✓</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">💪</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 2</div>
+              <h2 class="lesson-title">Earning Money</h2>
+              <p class="lesson-description">
+                Learn different ways people earn money through jobs, chores, and
+                helping others.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>20 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>6 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP earned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-action">
+            <button class="btn btn-success">✓ Completed • Review Lesson</button>
+          </div>
+        </div>
+
+        <!-- In Progress Lesson -->
+        <div class="lesson-card in-progress" onclick="goToLesson('lesson-3')">
+          <div class="lesson-status">▶</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🏦</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 3</div>
+              <h2 class="lesson-title">Saving Money</h2>
+              <p class="lesson-description">
+                Understand why saving is important and learn smart strategies to
+                save for your goals.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>18 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>7 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-progress">
+            <div class="lesson-progress-bar">
+              <div class="lesson-progress-fill" style="width: 50%"></div>
+            </div>
+            <div class="lesson-progress-text">
+              50% Complete • 50 XP earned so far
+            </div>
+          </div>
+          <div class="lesson-action">
+            <button class="btn btn-primary">Continue Learning →</button>
+          </div>
+        </div>
+
+        <!-- Available Lesson -->
+        <div class="lesson-card" onclick="goToLesson('lesson-4')">
+          <div class="lesson-status">○</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🛒</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 4</div>
+              <h2 class="lesson-title">Spending Wisely</h2>
+              <p class="lesson-description">
+                Make smart choices when spending money and learn to tell the
+                difference between needs and wants.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>22 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>8 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-action">
+            <button class="btn btn-primary">Start Lesson →</button>
+          </div>
+        </div>
+
+        <!-- Available Lesson -->
+        <div class="lesson-card" onclick="goToLesson('lesson-5')">
+          <div class="lesson-status">○</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🎯</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 5</div>
+              <h2 class="lesson-title">Setting Financial Goals</h2>
+              <p class="lesson-description">
+                Learn how to set achievable money goals and create a plan to
+                reach them.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>20 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>6 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-action">
+            <button class="btn btn-primary">Start Lesson →</button>
+          </div>
+        </div>
+
+        <!-- Locked Lesson -->
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">📊</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 6</div>
+              <h2 class="lesson-title">Making a Budget</h2>
+              <p class="lesson-description">
+                Create your first simple budget to track income and expenses
+                like a pro.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>25 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>10 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>150 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 5 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 6 Required
+            </button>
+          </div>
+        </div>
+
+        <!-- More Locked Lessons -->
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">💳</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 7</div>
+              <h2 class="lesson-title">Introduction to Banking</h2>
+              <p class="lesson-description">
+                Discover how banks work and why they're important for keeping
+                money safe.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>18 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>7 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 6 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 7 Required
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">📈</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 8</div>
+              <h2 class="lesson-title">Understanding Interest</h2>
+              <p class="lesson-description">
+                Learn what interest is and how your money can grow over time in
+                a savings account.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>20 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>8 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>150 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 7 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 8 Required
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🎁</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 9</div>
+              <h2 class="lesson-title">Giving and Sharing</h2>
+              <p class="lesson-description">
+                Explore the importance of charity and helping others with your
+                money.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>15 min read</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>5 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>100 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 8 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 9 Required
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🍋</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 10</div>
+              <h2 class="lesson-title">Running a Lemonade Stand</h2>
+              <p class="lesson-description">
+                Apply everything you've learned in an interactive business
+                simulation game!
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>🎮</span>
+                  <span>30 min simulation</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>Interactive challenges</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>200 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 9 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 10 Required
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">📝</div>
+            <div class="lesson-info">
+              <div class="lesson-number">LESSON 11</div>
+              <h2 class="lesson-title">Money Management Review</h2>
+              <p class="lesson-description">
+                Test your knowledge with a comprehensive review of all money
+                management concepts.
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>📖</span>
+                  <span>20 min review</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>15 quiz questions</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>150 XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete Lesson 10 to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Locked - Level 11 Required
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-card locked">
+          <div class="lesson-status">🔒</div>
+          <div class="lesson-header">
+            <div class="lesson-icon">🏆</div>
+            <div class="lesson-info">
+              <div class="lesson-number">FINAL ASSESSMENT</div>
+              <h2 class="lesson-title">Money Master Challenge</h2>
+              <p class="lesson-description">
+                Complete the final challenge to earn your Money Management
+                certificate and special badge!
+              </p>
+              <div class="lesson-meta-row">
+                <div class="lesson-meta-item">
+                  <span>🎯</span>
+                  <span>40 min challenge</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>❓</span>
+                  <span>20 questions + project</span>
+                </div>
+                <div class="lesson-meta-item">
+                  <span>⭐</span>
+                  <span>300 XP + Badge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-tooltip">🔒 Complete all 11 lessons to unlock</div>
+          <div class="lesson-action">
+            <button class="btn btn-secondary">
+              🔒 Complete All Lessons First
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Navigate to lesson page
+      function goToLesson(lessonId) {
+        const card = event.currentTarget;
+        if (!card.classList.contains("locked")) {
+          window.location.href = `lesson.html?id=${lessonId}`;
+        }
+      }
+
+      // Animate progress bar on load
+      window.addEventListener("load", () => {
+        const progressBar = document.querySelector(".progress-bar");
+        const targetWidth = progressBar.style.width;
+        progressBar.style.width = "0%";
+
+        setTimeout(() => {
+          progressBar.style.width = targetWidth;
+        }, 300);
+      });
+
+      // Add click event to user avatar
+      document.querySelector(".user-avatar").addEventListener("click", () => {
+        window.location.href = "profile.html";
+      });
+
+      // Add hover effect for locked lessons
+      document.querySelectorAll(".lesson-card.locked").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          e.preventDefault();
+          const tooltip = card.querySelector(".lock-tooltip");
+          if (tooltip) {
+            tooltip.style.opacity = "1";
+            setTimeout(() => {
+              tooltip.style.opacity = "0";
+            }, 2000);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - Parent Dashboard - BizKids</title>
+    <link rel="stylesheet" href="parent-settings.css" />
+
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <div class="header-top">
+          <a href="parent-dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+
+        <div class="header-title">
+          <span class="header-icon">⚙️</span>
+          <div>
+            <h1>Settings</h1>
+            <p class="header-subtitle">Manage your account and preferences</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <div class="settings-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="settings-nav">
+          <div class="nav-title">Settings</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a class="nav-link active" onclick="showSection('account')">
+                <span>👤</span>
+                <span>Account</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="showSection('children')">
+                <span>👶</span>
+                <span>Children</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="showSection('notifications')">
+                <span>🔔</span>
+                <span>Notifications</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="showSection('privacy')">
+                <span>🔒</span>
+                <span>Privacy &amp; Safety</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="showSection('subscription')">
+                <span>💳</span>
+                <span>Subscription</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="showSection('preferences')">
+                <span>🎨</span>
+                <span>Preferences</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Settings Content -->
+        <div>
+          <!-- Account Section -->
+          <div class="settings-content active" id="account">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>👤</span>
+                  <span>Account Information</span>
+                </div>
+              </div>
+
+              <div class="profile-card">
+                <div class="profile-avatar">👨</div>
+                <div class="profile-info">
+                  <h3 class="profile-name">John Parent</h3>
+                  <p class="profile-email">john.parent@email.com</p>
+                  <button class="btn btn-secondary">
+                    <span>📷</span>
+                    <span>Change Photo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" value="John Parent" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  value="john.parent@email.com"
+                />
+                <p class="form-help">
+                  We'll send important updates to this email
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-input"
+                  value="+1 (555) 123-4567"
+                />
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary">
+                  <span>💾</span>
+                  <span>Save Changes</span>
+                </button>
+                <button class="btn btn-secondary">Cancel</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>🔐</span>
+                  <span>Security</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  placeholder="Enter current password"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  placeholder="Enter new password"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  placeholder="Confirm new password"
+                />
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary">
+                  <span>🔒</span>
+                  <span>Update Password</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Children Section -->
+          <div class="settings-content" id="children">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>👶</span>
+                  <span>Manage Children</span>
+                </div>
+                <button class="btn btn-primary">
+                  <span>➕</span>
+                  <span>Add Child</span>
+                </button>
+              </div>
+
+              <p class="section-description">
+                Manage your children's accounts and set their learning
+                preferences
+              </p>
+
+              <div class="child-card">
+                <div class="child-info">
+                  <div class="child-avatar">👧</div>
+                  <div class="child-details">
+                    <h4>Emma Parent</h4>
+                    <p>Age 10 • Grade 5 • Active</p>
+                  </div>
+                </div>
+                <div class="child-actions">
+                  <button class="icon-btn" title="Edit">✏️</button>
+                  <button class="icon-btn" title="View Progress">📊</button>
+                  <button class="icon-btn" title="Settings">⚙️</button>
+                </div>
+              </div>
+
+              <div class="child-card">
+                <div class="child-info">
+                  <div
+                    class="child-avatar"
+                    style="
+                      background: linear-gradient(135deg, #f59e0b, #d97706);
+                    "
+                  >
+                    👦
+                  </div>
+                  <div class="child-details">
+                    <h4>Lucas Parent</h4>
+                    <p>Age 8 • Grade 3 • Active</p>
+                  </div>
+                </div>
+                <div class="child-actions">
+                  <button class="icon-btn" title="Edit">✏️</button>
+                  <button class="icon-btn" title="View Progress">📊</button>
+                  <button class="icon-btn" title="Settings">⚙️</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>🎯</span>
+                  <span>Learning Goals</span>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Daily Learning Reminders</div>
+                  <div class="toggle-description">
+                    Remind children to complete daily lessons
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Weekly Goals</div>
+                  <div class="toggle-description">
+                    Set weekly learning targets for each child
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Achievement Celebrations</div>
+                  <div class="toggle-description">
+                    Celebrate when children reach milestones
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications Section -->
+          <div class="settings-content" id="notifications">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>🔔</span>
+                  <span>Notification Settings</span>
+                </div>
+              </div>
+
+              <p class="section-description">
+                Choose what notifications you want to receive
+              </p>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Email Notifications
+              </h4>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Progress Reports</div>
+                  <div class="toggle-description">
+                    Weekly summary of your children's progress
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Achievement Alerts</div>
+                  <div class="toggle-description">
+                    When your child earns a new badge or completes a module
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Activity Summaries</div>
+                  <div class="toggle-description">
+                    Daily digest of learning activities
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Tips &amp; Resources</div>
+                  <div class="toggle-description">
+                    Educational tips and parenting resources
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Push Notifications
+              </h4>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Milestone Achievements</div>
+                  <div class="toggle-description">
+                    Real-time alerts for major achievements
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Learning Streaks</div>
+                  <div class="toggle-description">
+                    Notify when child reaches learning streak milestones
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary">
+                  <span>💾</span>
+                  <span>Save Preferences</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy Section -->
+          <div class="settings-content" id="privacy">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>🔒</span>
+                  <span>Privacy &amp; Safety</span>
+                </div>
+              </div>
+
+              <div class="alert alert-info">
+                <span>ℹ️</span>
+                <span
+                  >We take your family's privacy seriously. All data is
+                  encrypted and secure.</span
+                >
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Data &amp; Privacy
+              </h4>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Share Progress with Educators</div>
+                  <div class="toggle-description">
+                    Allow teachers to view learning progress
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Usage Analytics</div>
+                  <div class="toggle-description">
+                    Help improve the platform by sharing anonymous usage data
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Personalized Recommendations</div>
+                  <div class="toggle-description">
+                    Use learning data to suggest personalized content
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Child Safety
+              </h4>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Content Filtering</div>
+                  <div class="toggle-description">
+                    Enable age-appropriate content filters
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Screen Time Limits</div>
+                  <div class="toggle-description">
+                    Set daily usage limits for each child
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"
+                  >Daily Screen Time Limit (minutes)</label
+                >
+                <input
+                  type="number"
+                  class="form-input"
+                  value="60"
+                  min="15"
+                  max="240"
+                />
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary">
+                  <span>💾</span>
+                  <span>Save Settings</span>
+                </button>
+                <button class="btn btn-secondary">View Privacy Policy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subscription Section -->
+          <div class="settings-content" id="subscription">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>💳</span>
+                  <span>Subscription &amp; Billing</span>
+                </div>
+              </div>
+
+              <div class="alert alert-success">
+                <span>✓</span>
+                <span
+                  >Your subscription is active and will renew on December 25,
+                  2025</span
+                >
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Current Plan
+              </h4>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                  gap: 1.5rem;
+                  margin-bottom: 2rem;
+                "
+              >
+                <div class="plan-card">
+                  <div class="plan-name">Basic</div>
+                  <div class="plan-price">$9.99</div>
+                  <div class="plan-period">per month</div>
+                  <ul class="plan-features">
+                    <li>✓ Up to 2 children</li>
+                    <li>✓ Core curriculum</li>
+                    <li>✓ Basic games</li>
+                    <li>✓ Monthly reports</li>
+                  </ul>
+                  <button class="btn btn-secondary" style="width: 100%">
+                    Current Plan
+                  </button>
+                </div>
+
+                <div class="plan-card active">
+                  <div class="plan-name">Family</div>
+                  <div class="plan-price">$19.99</div>
+                  <div class="plan-period">per month</div>
+                  <ul class="plan-features">
+                    <li>✓ Up to 5 children</li>
+                    <li>✓ Full curriculum</li>
+                    <li>✓ All games &amp; simulations</li>
+                    <li>✓ Weekly reports</li>
+                    <li>✓ Priority support</li>
+                  </ul>
+                  <button class="btn btn-primary" style="width: 100%">
+                    <span>⭐</span>
+                    <span>Active</span>
+                  </button>
+                </div>
+
+                <div class="plan-card">
+                  <div class="plan-name">Premium</div>
+                  <div class="plan-price">$29.99</div>
+                  <div class="plan-period">per month</div>
+                  <ul class="plan-features">
+                    <li>✓ Unlimited children</li>
+                    <li>✓ Full curriculum + extras</li>
+                    <li>✓ Exclusive content</li>
+                    <li>✓ Daily reports</li>
+                    <li>✓ 1-on-1 educator sessions</li>
+                    <li>✓ Custom learning paths</li>
+                  </ul>
+                  <button class="btn btn-secondary" style="width: 100%">
+                    Upgrade
+                  </button>
+                </div>
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">
+                Payment Method
+              </h4>
+
+              <div
+                style="
+                  background: var(--background);
+                  padding: 1.5rem;
+                  border-radius: 12px;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div style="display: flex; align-items: center; gap: 1rem">
+                    <div style="font-size: 2rem">💳</div>
+                    <div>
+                      <div style="font-weight: 700">Visa ending in 4242</div>
+                      <div
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--text-secondary);
+                        "
+                      >
+                        Expires 12/2026
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary">Update</button>
+                </div>
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-secondary">View Billing History</button>
+                <button class="btn btn-danger">Cancel Subscription</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences Section -->
+          <div class="settings-content" id="preferences">
+            <div class="settings-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span>🎨</span>
+                  <span>Display Preferences</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Language</label>
+                <select class="form-select">
+                  <option selected="">English (US)</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                  <option>German</option>
+                  <option>Chinese</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Timezone</label>
+                <select class="form-select">
+                  <option selected="">Eastern Time (ET)</option>
+                  <option>Central Time (CT)</option>
+                  <option>Mountain Time (MT)</option>
+                  <option>Pacific Time (PT)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Date Format</label>
+                <select class="form-select">
+                  <option selected="">MM/DD/YYYY</option>
+                  <option>DD/MM/YYYY</option>
+                  <option>YYYY-MM-DD</option>
+                </select>
+              </div>
+
+              <h4 style="margin: 1.5rem 0 1rem; font-weight: 700">Interface</h4>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Dark Mode</div>
+                  <div class="toggle-description">
+                    Use dark theme for the interface
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Reduced Motion</div>
+                  <div class="toggle-description">
+                    Minimize animations and transitions
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <div class="toggle-title">Sound Effects</div>
+                  <div class="toggle-description">
+                    Play sounds for notifications and achievements
+                  </div>
+                </div>
+                <div
+                  class="toggle-switch active"
+                  onclick="this.classList.toggle('active')"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary">
+                  <span>💾</span>
+                  <span>Save Preferences</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll(".settings-content").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Remove active class from all nav links
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add("active");
+
+        // Add active class to clicked nav link
+        event.target.closest(".nav-link").classList.add("active");
+      }
+    </script>
+  </body>
+</html>

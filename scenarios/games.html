@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games &amp; Simulations - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="games.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <div class="header-top">
+          <a href="dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+
+        <div class="header-title">
+          <span class="header-icon">🎮</span>
+          <div>
+            <h1>Learning Games</h1>
+            <p class="header-subtitle">
+              Learn business skills while having fun!
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Quick Play Section -->
+      <div class="quick-play-section">
+        <div class="section-title">⚡ Quick Play</div>
+        <p style="color: var(--text-secondary); margin-bottom: 0.5rem">
+          Jump into a quick game in under 5 minutes
+        </p>
+
+        <div class="quick-play-grid">
+          <div
+            class="quick-play-card"
+            onclick="alert('Starting Money Match...')"
+          >
+            <div class="quick-play-icon">💰</div>
+            <div class="quick-play-title">Money Match</div>
+            <div class="quick-play-time">2-3 mins</div>
+          </div>
+
+          <div
+            class="quick-play-card"
+            onclick="alert('Starting Budget Battle...')"
+          >
+            <div class="quick-play-icon">💳</div>
+            <div class="quick-play-title">Budget Battle</div>
+            <div class="quick-play-time">3-4 mins</div>
+          </div>
+
+          <div
+            class="quick-play-card"
+            onclick="alert('Starting Price Perfect...')"
+          >
+            <div class="quick-play-icon">🏷️</div>
+            <div class="quick-play-title">Price Perfect</div>
+            <div class="quick-play-time">2-3 mins</div>
+          </div>
+
+          <div
+            class="quick-play-card"
+            onclick="alert('Starting Savings Sprint...')"
+          >
+            <div class="quick-play-icon">🏃</div>
+            <div class="quick-play-title">Savings Sprint</div>
+            <div class="quick-play-time">4-5 mins</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Filter -->
+      <div class="categories-filter">
+        <button class="category-btn active" onclick="filterGames('all')">
+          <span>🎯</span>
+          <span>All Games</span>
+        </button>
+        <button class="category-btn" onclick="filterGames('simulation')">
+          <span>🏪</span>
+          <span>Simulations</span>
+        </button>
+        <button class="category-btn" onclick="filterGames('puzzle')">
+          <span>🧩</span>
+          <span>Puzzles</span>
+        </button>
+        <button class="category-btn" onclick="filterGames('quiz')">
+          <span>❓</span>
+          <span>Quizzes</span>
+        </button>
+        <button class="category-btn" onclick="filterGames('strategy')">
+          <span>♟️</span>
+          <span>Strategy</span>
+        </button>
+      </div>
+
+      <!-- Featured Games -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>⭐</span>
+            <span>Featured Games</span>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <!-- Lemonade Stand Simulation -->
+          <div
+            class="game-card"
+            onclick="window.location.href='game-lemonade.html'"
+            data-category="simulation"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #fbbf24, #f59e0b)"
+            >
+              🍋
+              <div class="game-badge popular">Popular</div>
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Lemonade Stand Tycoon</h3>
+              <p class="game-description">
+                Run your own lemonade stand! Make decisions about pricing,
+                inventory, and marketing to maximize profits.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>1,234 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>15-20 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.8/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-easy">Easy</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Empire -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Business Empire...')"
+            data-category="simulation"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #6366f1, #4f46e5)"
+            >
+              🏢
+              <div class="game-badge new">New</div>
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Business Empire</h3>
+              <p class="game-description">
+                Build your business empire from scratch! Hire employees, expand
+                your market, and compete with rivals.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>892 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>30-45 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.9/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-hard">Hard</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Money Master Quiz -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Money Master Quiz...')"
+            data-category="quiz"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #10b981, #059669)"
+            >
+              💵
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Money Master Quiz</h3>
+              <p class="game-description">
+                Test your financial knowledge! Answer questions about saving,
+                spending, and investing wisely.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>2,156 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>10-15 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.7/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-medium">Medium</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Budget Builder -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Budget Builder...')"
+            data-category="puzzle"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #ec4899, #db2777)"
+            >
+              📊
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Budget Builder</h3>
+              <p class="game-description">
+                Create balanced budgets for different scenarios. Learn to
+                prioritize expenses and save for goals.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>1,567 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>12-18 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.6/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-medium">Medium</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stock Market Simulator -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Stock Market Simulator...')"
+            data-category="simulation"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #8b5cf6, #7c3aed)"
+            >
+              📈
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Stock Market Simulator</h3>
+              <p class="game-description">
+                Trade stocks and learn about investing! Buy low, sell high, and
+                grow your portfolio.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>945 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>20-30 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.5/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-hard">Hard</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entrepreneur Challenge -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Entrepreneur Challenge...')"
+            data-category="strategy"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #f59e0b, #d97706)"
+            >
+              💡
+              <div class="game-badge">Challenge</div>
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Entrepreneur Challenge</h3>
+              <p class="game-description">
+                Launch a startup and compete against other entrepreneurs. Make
+                strategic decisions to succeed!
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>678 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>25-35 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.8/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-hard">Hard</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- More Games Section -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🎲</span>
+            <span>More Games</span>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <!-- Shopping Spree -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Shopping Spree...')"
+            data-category="puzzle"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #06b6d4, #0891b2)"
+            >
+              🛍️
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Shopping Spree</h3>
+              <p class="game-description">
+                Shop smart and stay within budget! Compare prices and find the
+                best deals.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>1,890 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>8-12 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.4/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-easy">Easy</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coin Collector -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Coin Collector...')"
+            data-category="puzzle"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #f97316, #ea580c)"
+            >
+              🪙
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Coin Collector</h3>
+              <p class="game-description">
+                Match coins and bills to make exact change. Practice counting
+                money quickly!
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>2,345 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>5-8 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.6/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-easy">Easy</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Market Tycoon -->
+          <div
+            class="game-card"
+            onclick="alert('Starting Market Tycoon...')"
+            data-category="strategy"
+          >
+            <div
+              class="game-thumbnail"
+              style="background: linear-gradient(135deg, #14b8a6, #0d9488)"
+            >
+              🏬
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">Market Tycoon</h3>
+              <p class="game-description">
+                Manage a marketplace! Set prices, stock inventory, and attract
+                customers to maximize sales.
+              </p>
+              <div class="game-meta">
+                <div class="meta-item">
+                  <span>👥</span>
+                  <span>1,123 players</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>20-25 mins</span>
+                </div>
+                <div class="meta-item">
+                  <span>⭐</span>
+                  <span>4.7/5.0</span>
+                </div>
+              </div>
+              <div class="game-footer">
+                <span class="difficulty-badge difficulty-medium">Medium</span>
+                <button class="play-btn">
+                  <span>▶</span>
+                  <span>Play Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Filter games by category
+      function filterGames(category) {
+        // Update category buttons
+        document.querySelectorAll(".category-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.closest(".category-btn").classList.add("active");
+
+        // Filter game cards
+        const gameCards = document.querySelectorAll(".game-card");
+        gameCards.forEach((card) => {
+          const cardCategory = card.getAttribute("data-category");
+          if (category === "all" || cardCategory === category) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      // Add click animation to game cards
+      document.querySelectorAll(".game-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          this.style.transform = "scale(0.98)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 150);
+        });
+      });
+    </script>
+  </body>
+</html>

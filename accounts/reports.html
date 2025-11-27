@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports &amp; Analytics - Parent Dashboard - BizKids</title>
+    <link rel="stylesheet" href="reports.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <div class="header-top">
+          <a href="parent-dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+          </a>
+          <div class="header-actions">
+            <button class="header-btn" onclick="alert('Downloading report...')">
+              <span>📥</span>
+              <span>Download Report</span>
+            </button>
+            <button class="header-btn" onclick="alert('Sharing report...')">
+              <span>📤</span>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-title">
+          <span class="header-icon">📊</span>
+          <div>
+            <h1>Reports &amp; Analytics</h1>
+            <p class="header-subtitle">
+              Track your children's learning progress and achievements
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label class="filter-label">Child</label>
+          <select class="filter-select" onchange="filterData()">
+            <option value="all">All Children</option>
+            <option value="emma">Emma Parent</option>
+            <option value="lucas">Lucas Parent</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Time Period</label>
+          <select class="filter-select" onchange="filterData()">
+            <option value="week">Last 7 Days</option>
+            <option value="month" selected="">Last 30 Days</option>
+            <option value="quarter">Last 3 Months</option>
+            <option value="year">Last Year</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select class="filter-select" onchange="filterData()">
+            <option value="all">All Categories</option>
+            <option value="lessons">Lessons</option>
+            <option value="games">Games</option>
+            <option value="quizzes">Quizzes</option>
+            <option value="achievements">Achievements</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-trend up">
+              <span>↑</span>
+              <span>12%</span>
+            </div>
+          </div>
+          <div class="stat-label">Learning Time</div>
+          <div class="stat-value">24.5h</div>
+          <div class="stat-subtitle">This month</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">✅</div>
+            <div class="stat-trend up">
+              <span>↑</span>
+              <span>8%</span>
+            </div>
+          </div>
+          <div class="stat-label">Lessons Completed</div>
+          <div class="stat-value">42</div>
+          <div class="stat-subtitle">This month</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-trend up">
+              <span>↑</span>
+              <span>15%</span>
+            </div>
+          </div>
+          <div class="stat-label">Average Score</div>
+          <div class="stat-value">87%</div>
+          <div class="stat-subtitle">All activities</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-trend up">
+              <span>↑</span>
+              <span>5</span>
+            </div>
+          </div>
+          <div class="stat-label">Badges Earned</div>
+          <div class="stat-value">18</div>
+          <div class="stat-subtitle">This month</div>
+        </div>
+      </div>
+
+      <!-- Learning Progress Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <span>📈</span>
+            <span>Learning Progress</span>
+          </div>
+          <div class="chart-tabs">
+            <button class="chart-tab active">Daily</button>
+            <button class="chart-tab">Weekly</button>
+            <button class="chart-tab">Monthly</button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 65%">
+              <div class="chart-bar-value">2.5h</div>
+            </div>
+            <div class="chart-bar-label">Mon</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 85%">
+              <div class="chart-bar-value">3.2h</div>
+            </div>
+            <div class="chart-bar-label">Tue</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 45%">
+              <div class="chart-bar-value">1.8h</div>
+            </div>
+            <div class="chart-bar-label">Wed</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 95%">
+              <div class="chart-bar-value">3.5h</div>
+            </div>
+            <div class="chart-bar-label">Thu</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 75%">
+              <div class="chart-bar-value">2.8h</div>
+            </div>
+            <div class="chart-bar-label">Fri</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 55%">
+              <div class="chart-bar-value">2.2h</div>
+            </div>
+            <div class="chart-bar-label">Sat</div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <div class="chart-bar" style="height: 70%">
+              <div class="chart-bar-value">2.6h</div>
+            </div>
+            <div class="chart-bar-label">Sun</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights -->
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-icon">💡</div>
+          <div class="insight-title">Peak Learning Time</div>
+          <div class="insight-description">
+            Emma is most active between 4:00 PM - 6:00 PM. Consider scheduling
+            more challenging lessons during this time.
+          </div>
+        </div>
+
+        <div
+          class="insight-card"
+          style="border-left-color: var(--success-color)"
+        >
+          <div class="insight-icon">🌟</div>
+          <div class="insight-title">Strong Performance</div>
+          <div class="insight-description">
+            Lucas excels in math games with a 95% average score. Encourage
+            continued practice in this area!
+          </div>
+        </div>
+
+        <div
+          class="insight-card"
+          style="border-left-color: var(--warning-color)"
+        >
+          <div class="insight-icon">📚</div>
+          <div class="insight-title">Growth Opportunity</div>
+          <div class="insight-description">
+            Financial literacy lessons show room for improvement. Consider
+            reviewing budgeting concepts together.
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Progress Table -->
+      <div class="progress-table">
+        <h3 class="table-title">
+          <span>📋</span>
+          <span>Detailed Progress</span>
+        </h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Child</th>
+              <th>Module</th>
+              <th>Progress</th>
+              <th>Score</th>
+              <th>Time Spent</th>
+              <th>Status</th>
+              <th>Last Activity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="child-info">
+                  <div class="child-avatar">👧</div>
+                  <span style="font-weight: 600">Emma</span>
+                </div>
+              </td>
+              <td>Money Basics</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 100%"></div>
+                </div>
+              </td>
+              <td><strong>92%</strong></td>
+              <td>3.2h</td>
+              <td><span class="badge badge-success">Completed</span></td>
+              <td>2 days ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="child-info">
+                  <div class="child-avatar">👧</div>
+                  <span style="font-weight: 600">Emma</span>
+                </div>
+              </td>
+              <td>Saving &amp; Budgeting</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 65%"></div>
+                </div>
+              </td>
+              <td><strong>85%</strong></td>
+              <td>2.5h</td>
+              <td><span class="badge badge-info">In Progress</span></td>
+              <td>Today</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="child-info">
+                  <div
+                    class="child-avatar"
+                    style="
+                      background: linear-gradient(135deg, #f59e0b, #d97706);
+                    "
+                  >
+                    👦
+                  </div>
+                  <span style="font-weight: 600">Lucas</span>
+                </div>
+              </td>
+              <td>Money Basics</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 100%"></div>
+                </div>
+              </td>
+              <td><strong>95%</strong></td>
+              <td>2.8h</td>
+              <td><span class="badge badge-success">Completed</span></td>
+              <td>1 day ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="child-info">
+                  <div
+                    class="child-avatar"
+                    style="
+                      background: linear-gradient(135deg, #f59e0b, #d97706);
+                    "
+                  >
+                    👦
+                  </div>
+                  <span style="font-weight: 600">Lucas</span>
+                </div>
+              </td>
+              <td>Entrepreneurship Intro</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 30%"></div>
+                </div>
+              </td>
+              <td><strong>78%</strong></td>
+              <td>1.2h</td>
+              <td><span class="badge badge-info">In Progress</span></td>
+              <td>Today</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="child-info">
+                  <div class="child-avatar">👧</div>
+                  <span style="font-weight: 600">Emma</span>
+                </div>
+              </td>
+              <td>Smart Shopping</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 15%"></div>
+                </div>
+              </td>
+              <td><strong>-</strong></td>
+              <td>0.5h</td>
+              <td><span class="badge badge-warning">Started</span></td>
+              <td>Yesterday</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Recent Activity Timeline -->
+      <div class="activity-timeline">
+        <h3 class="table-title">
+          <span>🕐</span>
+          <span>Recent Activity</span>
+        </h3>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Today, 4:30 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              Emma completed "Budgeting Basics" quiz
+            </div>
+            <div class="timeline-description">
+              Scored 88% - 22/25 questions correct
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Today, 3:15 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Lucas earned "Math Master" badge</div>
+            <div class="timeline-description">
+              Completed 10 math challenges in a row
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Yesterday, 5:45 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              Emma started "Smart Shopping" module
+            </div>
+            <div class="timeline-description">
+              Watched introduction video and completed first activity
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Yesterday, 4:20 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              Lucas played "Lemonade Stand Tycoon"
+            </div>
+            <div class="timeline-description">
+              Made $45.50 profit in the simulation game
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">2 days ago, 6:00 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              Emma completed "Money Basics" module
+            </div>
+            <div class="timeline-description">
+              Finished all 8 lessons with 92% average score
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function filterData() {
+        // In a real application, this would filter the data based on selections
+        console.log("Filtering data...");
+      }
+
+      // Add interactivity to chart tabs
+      document.querySelectorAll(".chart-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          document
+            .querySelectorAll(".chart-tab")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

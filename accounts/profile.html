@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="profile.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="dashboard.html" class="logo">🚀 BizKids</a>
+        <ul class="nav-links">
+          <li><a href="./dashboard.html">Dashboard</a></li>
+          <li><a href="./learning-path.html">Learning Paths</a></li>
+          <li><a href="#">Games</a></li>
+          <li><a href="./leaderboard-achievements.html">Achievements</a></li>
+          <li><a href="./leaderboard-achievements.html">Leaderboard</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="user-avatar">SK</div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-top">
+          <div class="profile-avatar-large">
+            SK
+            <div class="avatar-edit" onclick="editAvatar()">✏️</div>
+          </div>
+          <div class="profile-info">
+            <h1>Sarah Kim</h1>
+            <div class="profile-meta">
+              <div class="meta-item">
+                <span>📍</span>
+                <span>San Francisco, CA</span>
+              </div>
+              <div class="meta-item">
+                <span>🎂</span>
+                <span>Age 12</span>
+              </div>
+              <div class="meta-item">
+                <span>📅</span>
+                <span>Joined Nov 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-value">2,450</div>
+            <div class="stat-label">Total XP</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">Level 5</div>
+            <div class="stat-label">Current Level</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Achievements</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">7 Days</div>
+            <div class="stat-label">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-navigation">
+        <button class="tab-btn active" onclick="switchTab('overview')">
+          Overview
+        </button>
+        <button class="tab-btn" onclick="switchTab('achievements')">
+          Achievements
+        </button>
+        <button class="tab-btn" onclick="switchTab('activity')">
+          Activity
+        </button>
+        <button class="tab-btn" onclick="switchTab('certificates')">
+          Certificates
+        </button>
+        <button class="tab-btn" onclick="switchTab('settings')">
+          Settings
+        </button>
+      </div>
+
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active">
+        <div class="two-column-grid">
+          <div class="single-column">
+            <!-- Learning Progress -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Learning Progress</h2>
+                <a href="#" class="btn-text">View All</a>
+              </div>
+              <div class="learning-paths-list">
+                <div class="path-progress-item">
+                  <div class="path-header">
+                    <div class="path-title">
+                      <div class="path-icon-circle">💰</div>
+                      <div class="path-details">
+                        <h3>Money Management Basics</h3>
+                        <p>8 of 12 lessons completed</p>
+                      </div>
+                    </div>
+                    <div class="path-percentage">67%</div>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 67%"></div>
+                  </div>
+                </div>
+                <div class="path-progress-item">
+                  <div class="path-header">
+                    <div class="path-title">
+                      <div class="path-icon-circle">💼</div>
+                      <div class="path-details">
+                        <h3>Starting a Business</h3>
+                        <p>3 of 8 lessons completed</p>
+                      </div>
+                    </div>
+                    <div class="path-percentage">38%</div>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 38%"></div>
+                  </div>
+                </div>
+                <div class="path-progress-item">
+                  <div class="path-header">
+                    <div class="path-title">
+                      <div class="path-icon-circle">📊</div>
+                      <div class="path-details">
+                        <h3>Understanding the Stock Market</h3>
+                        <p>1 of 10 lessons completed</p>
+                      </div>
+                    </div>
+                    <div class="path-percentage">10%</div>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 10%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Recent Activity</h2>
+              </div>
+              <div class="activity-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-icon">✅</div>
+                  <div class="timeline-content">
+                    <h4>Completed Lesson: Earning Money</h4>
+                    <p>Money Management Basics</p>
+                    <span class="timeline-time">2 hours ago</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-icon">🏆</div>
+                  <div class="timeline-content">
+                    <h4>Earned Achievement: Money Master</h4>
+                    <p>Completed 5 lessons in a row</p>
+                    <span class="timeline-time">1 day ago</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-icon">⭐</div>
+                  <div class="timeline-content">
+                    <h4>Reached Level 5</h4>
+                    <p>Earned 2,450 total XP</p>
+                    <span class="timeline-time">2 days ago</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-icon">📚</div>
+                  <div class="timeline-content">
+                    <h4>Started New Learning Path</h4>
+                    <p>Money Management Basics</p>
+                    <span class="timeline-time">3 days ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="single-column">
+            <!-- Level Progress -->
+            <div class="card">
+              <h2 style="margin-bottom: 1.5rem">Level Progress</h2>
+              <div class="level-card">
+                <div class="level-header">
+                  <div class="current-level">Level 5</div>
+                  <div class="next-level">Next: Level 6</div>
+                </div>
+                <div class="xp-info">
+                  <span>2,450 XP</span>
+                  <span>3,000 XP</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 82%"></div>
+                </div>
+                <p
+                  style="
+                    text-align: center;
+                    margin-top: 1rem;
+                    font-size: 0.875rem;
+                    color: var(--text-secondary);
+                  "
+                >
+                  550 XP until Level 6! 🚀
+                </p>
+              </div>
+            </div>
+
+            <!-- Recent Achievements -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Recent Achievements</h2>
+                <a href="#" class="btn-text" onclick="switchTab('achievements')"
+                  >View All</a
+                >
+              </div>
+              <div
+                class="achievements-grid"
+                style="grid-template-columns: repeat(2, 1fr)"
+              >
+                <div class="achievement-card">
+                  <div class="achievement-icon-large">🔥</div>
+                  <h3>Week Warrior</h3>
+                  <p>7 day streak</p>
+                  <div class="achievement-date">Nov 25, 2024</div>
+                </div>
+                <div class="achievement-card">
+                  <div class="achievement-icon-large">📚</div>
+                  <h3>Quick Learner</h3>
+                  <p>5 lessons</p>
+                  <div class="achievement-date">Nov 24, 2024</div>
+                </div>
+                <div class="achievement-card">
+                  <div class="achievement-icon-large">⭐</div>
+                  <h3>Rising Star</h3>
+                  <p>Level 5</p>
+                  <div class="achievement-date">Nov 23, 2024</div>
+                </div>
+                <div class="achievement-card">
+                  <div class="achievement-icon-large">🎯</div>
+                  <h3>Focused</h3>
+                  <p>3 paths started</p>
+                  <div class="achievement-date">Nov 22, 2024</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements Tab -->
+      <div id="achievements" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>All Achievements (12/50)</h2>
+          </div>
+          <div class="achievements-grid">
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🔥</div>
+              <h3>Week Warrior</h3>
+              <p>Complete 7 day streak</p>
+              <div class="achievement-date">Earned Nov 25</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">📚</div>
+              <h3>Quick Learner</h3>
+              <p>Complete 5 lessons</p>
+              <div class="achievement-date">Earned Nov 24</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">⭐</div>
+              <h3>Rising Star</h3>
+              <p>Reach Level 5</p>
+              <div class="achievement-date">Earned Nov 23</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🎯</div>
+              <h3>Focused</h3>
+              <p>Start 3 learning paths</p>
+              <div class="achievement-date">Earned Nov 22</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">💰</div>
+              <h3>Money Master</h3>
+              <p>Complete money basics</p>
+              <div class="achievement-date">Earned Nov 21</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🎓</div>
+              <h3>First Steps</h3>
+              <p>Complete first lesson</p>
+              <div class="achievement-date">Earned Nov 20</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🚀</div>
+              <h3>Beginner</h3>
+              <p>Join BizKids</p>
+              <div class="achievement-date">Earned Nov 18</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🏅</div>
+              <h3>Dedicated</h3>
+              <p>Complete 10 lessons</p>
+              <div class="achievement-date">Earned Nov 25</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">💡</div>
+              <h3>Curious Mind</h3>
+              <p>Explore 5 topics</p>
+              <div class="achievement-date">Earned Nov 24</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🌟</div>
+              <h3>Star Student</h3>
+              <p>Score 90%+ on quiz</p>
+              <div class="achievement-date">Earned Nov 23</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🎮</div>
+              <h3>Game Master</h3>
+              <p>Play 5 games</p>
+              <div class="achievement-date">Earned Nov 22</div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon-large">🤝</div>
+              <h3>Team Player</h3>
+              <p>Share progress</p>
+              <div class="achievement-date">Earned Nov 21</div>
+            </div>
+            <div class="achievement-card locked">
+              <div class="achievement-icon-large">🔒</div>
+              <h3>Super Streak</h3>
+              <p>Complete 30 day streak</p>
+              <div class="achievement-date">Locked</div>
+            </div>
+            <div class="achievement-card locked">
+              <div class="achievement-icon-large">🔒</div>
+              <h3>Expert</h3>
+              <p>Reach Level 10</p>
+              <div class="achievement-date">Locked</div>
+            </div>
+            <div class="achievement-card locked">
+              <div class="achievement-icon-large">🔒</div>
+              <h3>Completionist</h3>
+              <p>Finish all paths</p>
+              <div class="achievement-date">Locked</div>
+            </div>
+            <div class="achievement-card locked">
+              <div class="achievement-icon-large">🔒</div>
+              <h3>Perfect Score</h3>
+              <p>100% on all quizzes</p>
+              <div class="achievement-date">Locked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Tab -->
+      <div id="activity" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>Activity History</h2>
+          </div>
+          <div class="activity-timeline">
+            <div class="timeline-item">
+              <div class="timeline-icon">✅</div>
+              <div class="timeline-content">
+                <h4>Completed Lesson: Earning Money</h4>
+                <p>Money Management Basics • Scored 95%</p>
+                <span class="timeline-time">Today at 2:30 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">🏆</div>
+              <div class="timeline-content">
+                <h4>Earned Achievement: Money Master</h4>
+                <p>Completed 5 lessons in a row without mistakes</p>
+                <span class="timeline-time">Yesterday at 4:15 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">⭐</div>
+              <div class="timeline-content">
+                <h4>Reached Level 5</h4>
+                <p>Earned 2,450 total XP and unlocked new features</p>
+                <span class="timeline-time">Nov 23 at 11:20 AM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">📚</div>
+              <div class="timeline-content">
+                <h4>Started New Learning Path: Money Management Basics</h4>
+                <p>12 lessons • Estimated 6 hours</p>
+                <span class="timeline-time">Nov 22 at 3:45 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">🎮</div>
+              <div class="timeline-content">
+                <h4>Played Lemonade Stand Game</h4>
+                <p>Earned 150 XP and learned about profit margins</p>
+                <span class="timeline-time">Nov 21 at 1:30 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">✅</div>
+              <div class="timeline-content">
+                <h4>Completed Quiz: What is Money?</h4>
+                <p>Money Management Basics • Scored 100%</p>
+                <span class="timeline-time">Nov 20 at 5:00 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">🏅</div>
+              <div class="timeline-content">
+                <h4>Earned Achievement: Quick Learner</h4>
+                <p>Completed 5 lessons in one week</p>
+                <span class="timeline-time">Nov 19 at 2:15 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">📚</div>
+              <div class="timeline-content">
+                <h4>Started Learning Path: Starting a Business</h4>
+                <p>8 lessons • Estimated 4 hours</p>
+                <span class="timeline-time">Nov 18 at 4:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificates Tab -->
+      <div id="certificates" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>My Certificates</h2>
+          </div>
+          <div class="certificates-grid">
+            <div class="certificate-card">
+              <div class="certificate-icon">🏆</div>
+              <h3>Money Management Basics</h3>
+              <p>Completed all 12 lessons with 90%+ average score</p>
+              <div class="certificate-date">Expected: Dec 5, 2024</div>
+            </div>
+            <div class="certificate-card" style="opacity: 0.5">
+              <div class="certificate-icon">🏆</div>
+              <h3>Starting a Business</h3>
+              <p>Complete all 8 lessons to earn this certificate</p>
+              <div class="certificate-date">In Progress (38%)</div>
+            </div>
+            <div class="certificate-card" style="opacity: 0.3">
+              <div class="certificate-icon">🏆</div>
+              <h3>Stock Market Basics</h3>
+              <p>Complete all 10 lessons to earn this certificate</p>
+              <div class="certificate-date">Not Started</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settings" class="tab-content">
+        <div class="card">
+          <form class="settings-form" onsubmit="saveSettings(event)">
+            <!-- Personal Information -->
+            <div class="form-section">
+              <h3>Personal Information</h3>
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" value="Sarah Kim" />
+              </div>
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" value="sarahk" />
+                <div class="form-help">
+                  Your username is visible to other learners
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" value="sarah.kim@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="bio">Bio</label>
+                <textarea id="bio" placeholder="Tell us about yourself...">
+I'm a 12-year-old aspiring entrepreneur who loves learning about business and money!</textarea
+                >
+              </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="form-section">
+              <h3>Learning Preferences</h3>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Email Notifications</h4>
+                  <p>Receive updates about your learning progress</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Daily Reminders</h4>
+                  <p>Get reminded to complete your daily lessons</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Achievement Notifications</h4>
+                  <p>Get notified when you earn new achievements</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Leaderboard Visibility</h4>
+                  <p>Show your progress on the leaderboard</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy -->
+            <div class="form-section">
+              <h3>Privacy &amp; Safety</h3>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Profile Visibility</h4>
+                  <p>Allow other learners to view your profile</p>
+                </div>
+                <div class="toggle-switch" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="toggle-group">
+                <div class="toggle-info">
+                  <h4>Show Activity Status</h4>
+                  <p>Let others see when you're online</p>
+                </div>
+                <div class="toggle-switch" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="parentEmail">Parent/Guardian Email</label>
+                <input type="email" id="parentEmail" value="parent@email.com" />
+                <div class="form-help">
+                  For users under 13, parent consent is required
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">
+                Save Changes
+              </button>
+              <button type="button" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="card" style="margin-top: 2rem; border: 2px solid #ef4444">
+          <h3 style="color: #ef4444; margin-bottom: 1rem">Danger Zone</h3>
+          <p style="margin-bottom: 1.5rem; color: var(--text-secondary)">
+            Once you delete your account, there is no going back. Please be
+            certain.
+          </p>
+          <button class="btn btn-danger" onclick="deleteAccount()">
+            Delete Account
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Tab Switching
+      function switchTab(tabName) {
+        // Hide all tab contents
+        const tabContents = document.querySelectorAll(".tab-content");
+        tabContents.forEach((content) => content.classList.remove("active"));
+
+        // Remove active class from all buttons
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        tabButtons.forEach((btn) => btn.classList.remove("active"));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+
+        // Animate progress bars when switching to overview
+        if (tabName === "overview") {
+          setTimeout(() => {
+            const progressBars = document.querySelectorAll(".progress-bar");
+            progressBars.forEach((bar) => {
+              const targetWidth = bar.style.width;
+              bar.style.width = "0%";
+              setTimeout(() => {
+                bar.style.width = targetWidth;
+              }, 100);
+            });
+          }, 100);
+        }
+      }
+
+      // Toggle Switch
+      function toggleSwitch(element) {
+        element.classList.toggle("active");
+      }
+
+      // Edit Avatar
+      function editAvatar() {
+        alert("Avatar upload feature coming soon! 📸");
+      }
+
+      // Save Settings
+      function saveSettings(event) {
+        event.preventDefault();
+        alert("Settings saved successfully! ✅");
+      }
+
+      // Delete Account
+      function deleteAccount() {
+        if (
+          confirm(
+            "Are you absolutely sure you want to delete your account? This action cannot be undone."
+          )
+        ) {
+          if (
+            confirm("This is your last chance. Delete account permanently?")
+          ) {
+            alert("Account deletion feature is disabled in this demo.");
+          }
+        }
+      }
+
+      // Animate progress bars on load
+      window.addEventListener("load", () => {
+        const progressBars = document.querySelectorAll(".progress-bar");
+        progressBars.forEach((bar) => {
+          const targetWidth = bar.style.width;
+          bar.style.width = "0%";
+          setTimeout(() => {
+            bar.style.width = targetWidth;
+          }, 300);
+        });
+      });
+
+      // Add click event to achievements for details
+      document.querySelectorAll(".achievement-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          if (!this.classList.contains("locked")) {
+            alert("Achievement details feature coming soon!");
+          }
+        });
+      });
+
+      // Certificate download
+      document.querySelectorAll(".certificate-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          if (this.style.opacity !== "0.5" && this.style.opacity !== "0.3") {
+            alert("Certificate download feature coming soon! 📜");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

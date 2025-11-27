@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Dashboard - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="parent-dashboard.css" />
+
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="dashboard.html" class="logo">🚀 BizKids</a>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Parent Dashboard</a></li>
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">Settings</a></li>
+          <li><a href="#">Resources</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="parent-badge">
+            <span>👨‍👩‍👧</span>
+            <span>Parent</span>
+          </div>
+          <div class="user-avatar">MK</div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Parent Dashboard</h1>
+        <p>Monitor and support your child's learning journey</p>
+      </div>
+
+      <!-- Child Selector -->
+      <div class="child-selector">
+        <label for="childSelect">Viewing progress for:</label>
+        <select id="childSelect" class="child-select" onchange="switchChild()">
+          <option value="sarah">Sarah Kim (Age 12)</option>
+          <option value="alex">Alex Kim (Age 10)</option>
+        </select>
+        <button class="add-child-btn" onclick="openAddChildModal()">
+          <span>➕</span>
+          <span>Add Child</span>
+        </button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-label">Lessons Completed</div>
+          <div class="stat-value">12</div>
+          <div class="stat-change positive">
+            <span>↑</span>
+            <span>+3 this week</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-label">Current Level</div>
+          <div class="stat-value">Level 5</div>
+          <div class="stat-change positive">
+            <span>↑</span>
+            <span>Leveled up!</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-label">Current Streak</div>
+          <div class="stat-value">7 Days</div>
+          <div class="stat-change positive">
+            <span>↑</span>
+            <span>Best streak!</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-label">Time This Week</div>
+          <div class="stat-value">3.5 hrs</div>
+          <div class="stat-change positive">
+            <span>↑</span>
+            <span>+0.5 hrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="main-grid">
+        <!-- Left Column -->
+        <div>
+          <!-- Weekly Progress Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Weekly Progress</h2>
+              <div class="report-selector">
+                <button class="report-btn active">This Week</button>
+                <button class="report-btn">Last Week</button>
+                <button class="report-btn">This Month</button>
+              </div>
+            </div>
+            <div class="progress-chart">
+              <div class="chart-bar">
+                <div class="bar" style="height: 80%">
+                  <div class="bar-value">45m</div>
+                </div>
+                <div class="bar-label">Mon</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 60%">
+                  <div class="bar-value">30m</div>
+                </div>
+                <div class="bar-label">Tue</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 40%">
+                  <div class="bar-value">20m</div>
+                </div>
+                <div class="bar-label">Wed</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 70%">
+                  <div class="bar-value">35m</div>
+                </div>
+                <div class="bar-label">Thu</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 90%">
+                  <div class="bar-value">50m</div>
+                </div>
+                <div class="bar-label">Fri</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 100%">
+                  <div class="bar-value">60m</div>
+                </div>
+                <div class="bar-label">Sat</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar" style="height: 50%">
+                  <div class="bar-value">25m</div>
+                </div>
+                <div class="bar-label">Sun</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Paths Progress -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Learning Paths</h2>
+              <a href="#" class="view-all-link">View All</a>
+            </div>
+            <div class="paths-list">
+              <div class="path-item">
+                <div class="path-top">
+                  <div class="path-info">
+                    <div class="path-icon-small">💰</div>
+                    <div class="path-details">
+                      <h3>Money Management Basics</h3>
+                      <p>8 of 12 lessons completed</p>
+                    </div>
+                  </div>
+                  <div class="path-percentage">67%</div>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 67%"></div>
+                </div>
+              </div>
+              <div class="path-item">
+                <div class="path-top">
+                  <div class="path-info">
+                    <div class="path-icon-small">💼</div>
+                    <div class="path-details">
+                      <h3>Starting a Business</h3>
+                      <p>3 of 8 lessons completed</p>
+                    </div>
+                  </div>
+                  <div class="path-percentage">38%</div>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 38%"></div>
+                </div>
+              </div>
+              <div class="path-item">
+                <div class="path-top">
+                  <div class="path-info">
+                    <div class="path-icon-small">📊</div>
+                    <div class="path-details">
+                      <h3>Understanding the Stock Market</h3>
+                      <p>1 of 10 lessons completed</p>
+                    </div>
+                  </div>
+                  <div class="path-percentage">10%</div>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 10%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Activity</h2>
+              <a href="#" class="view-all-link">View All</a>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon">✅</div>
+                <div class="activity-content">
+                  <h4>Completed: Earning Money</h4>
+                  <p>Scored 95% on quiz</p>
+                </div>
+                <div class="activity-time">2h ago</div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">🏆</div>
+                <div class="activity-content">
+                  <h4>Earned: Money Master Badge</h4>
+                  <p>Completed 5 lessons in a row</p>
+                </div>
+                <div class="activity-time">1d ago</div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">⭐</div>
+                <div class="activity-content">
+                  <h4>Level Up: Reached Level 5</h4>
+                  <p>Earned 2,450 total XP</p>
+                </div>
+                <div class="activity-time">2d ago</div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">🎮</div>
+                <div class="activity-content">
+                  <h4>Played: Lemonade Stand</h4>
+                  <p>Earned 150 XP</p>
+                </div>
+                <div class="activity-time">3d ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Achievements</h2>
+              <a href="#" class="view-all-link">View All (12)</a>
+            </div>
+            <div class="achievements-preview">
+              <div class="achievement-mini">
+                <div class="achievement-mini-icon">🔥</div>
+                <h4>Week Warrior</h4>
+                <p>7 day streak</p>
+              </div>
+              <div class="achievement-mini">
+                <div class="achievement-mini-icon">📚</div>
+                <h4>Quick Learner</h4>
+                <p>5 lessons</p>
+              </div>
+              <div class="achievement-mini">
+                <div class="achievement-mini-icon">⭐</div>
+                <h4>Rising Star</h4>
+                <p>Level 5</p>
+              </div>
+              <div class="achievement-mini">
+                <div class="achievement-mini-icon">💰</div>
+                <h4>Money Master</h4>
+                <p>Complete basics</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <!-- Goals & Milestones -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Goals &amp; Milestones</h2>
+              <a href="#" class="view-all-link" onclick="openSetGoalModal()"
+                >Set New Goal</a
+              >
+            </div>
+            <div class="goals-list">
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-title">Complete Money Basics</div>
+                  <div class="goal-status in-progress">In Progress</div>
+                </div>
+                <div class="goal-progress">8 of 12 lessons (67%)</div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 67%"></div>
+                </div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-title">Maintain 7-day Streak</div>
+                  <div class="goal-status in-progress">In Progress</div>
+                </div>
+                <div class="goal-progress">7 of 7 days (100%)</div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" style="width: 100%"></div>
+                </div>
+              </div>
+              <div class="goal-item completed">
+                <div class="goal-header">
+                  <div class="goal-title">Reach Level 5</div>
+                  <div class="goal-status completed">Completed</div>
+                </div>
+                <div class="goal-progress">Level 5 achieved! 🎉</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Limits -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Screen Time</h2>
+              <a href="#" class="view-all-link" onclick="openTimeLimitModal()"
+                >Adjust</a
+              >
+            </div>
+            <div class="time-limit-card">
+              <div class="time-limit-header">
+                <h4>Daily Limit</h4>
+                <div class="time-used">3.5 / 4.0 hrs</div>
+              </div>
+              <div class="time-limit-bar">
+                <div class="time-limit-fill" style="width: 88%"></div>
+              </div>
+              <div class="time-limit-text">30 minutes remaining today</div>
+            </div>
+            <div
+              class="time-limit-card"
+              style="background: linear-gradient(135d, #dbeafe, #bfdbfe)"
+            >
+              <div class="time-limit-header">
+                <h4>Weekly Limit</h4>
+                <div class="time-used" style="color: var(--info-color)">
+                  12 / 20 hrs
+                </div>
+              </div>
+              <div
+                class="time-limit-bar"
+                style="background: rgba(59, 130, 246, 0.2)"
+              >
+                <div
+                  class="time-limit-fill"
+                  style="width: 60%; background: var(--info-color)"
+                ></div>
+              </div>
+              <div class="time-limit-text">8 hours remaining this week</div>
+            </div>
+          </div>
+
+          <!-- AI Insights -->
+          <div class="card">
+            <div class="card-header">
+              <h2>AI Insights</h2>
+            </div>
+            <div class="insights-list">
+              <div class="insight-card success">
+                <div class="insight-icon">🎯</div>
+                <div class="insight-content">
+                  <h4>Strong Focus!</h4>
+                  <p>
+                    Sarah shows exceptional focus in money management topics.
+                    Consider expanding to entrepreneurship next.
+                  </p>
+                </div>
+              </div>
+              <div class="insight-card info">
+                <div class="insight-icon">📊</div>
+                <div class="insight-content">
+                  <h4>Learning Pattern</h4>
+                  <p>
+                    Peak learning time: 4-6 PM on weekdays. Engagement is 40%
+                    higher during this window.
+                  </p>
+                </div>
+              </div>
+              <div class="insight-card warning">
+                <div class="insight-icon">💡</div>
+                <div class="insight-content">
+                  <h4>Suggestion</h4>
+                  <p>
+                    Sarah hasn't practiced interactive games this week. Games
+                    boost retention by 35%.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parental Controls -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Parental Controls</h2>
+            </div>
+            <div class="controls-grid">
+              <div class="control-item">
+                <div class="control-info">
+                  <h4>Content Filter</h4>
+                  <p>Age-appropriate only</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="control-item">
+                <div class="control-info">
+                  <h4>Progress Reports</h4>
+                  <p>Weekly email updates</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="control-item">
+                <div class="control-info">
+                  <h4>Session Alerts</h4>
+                  <p>Notify at time limits</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+              <div class="control-item">
+                <div class="control-info">
+                  <h4>Achievement Notify</h4>
+                  <p>Get notified instantly</p>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Child Modal -->
+    <div id="addChildModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Child Profile</h2>
+          <button class="close-modal" onclick="closeModal('addChildModal')">
+            ✕
+          </button>
+        </div>
+        <form onsubmit="addChild(event)">
+          <div class="form-group">
+            <label for="childName">Child's Name</label>
+            <input
+              type="text"
+              id="childName"
+              placeholder="Enter child's name"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label for="childAge">Age</label>
+            <select id="childAge" required="">
+              <option value="">Select age</option>
+              <option value="6">6 years old</option>
+              <option value="7">7 years old</option>
+              <option value="8">8 years old</option>
+              <option value="9">9 years old</option>
+              <option value="10">10 years old</option>
+              <option value="11">11 years old</option>
+              <option value="12">12 years old</option>
+              <option value="13">13 years old</option>
+              <option value="14">14 years old</option>
+              <option value="15">15 years old</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="childUsername">Username</label>
+            <input
+              type="text"
+              id="childUsername"
+              placeholder="Create a username"
+              required=""
+            />
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Add Child</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal('addChildModal')"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Set Goal Modal -->
+    <div id="setGoalModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Set New Goal</h2>
+          <button class="close-modal" onclick="closeModal('setGoalModal')">
+            ✕
+          </button>
+        </div>
+        <form onsubmit="setGoal(event)">
+          <div class="form-group">
+            <label for="goalType">Goal Type</label>
+            <select id="goalType" required="">
+              <option value="">Select goal type</option>
+              <option value="lesson">Complete Lessons</option>
+              <option value="path">Finish Learning Path</option>
+              <option value="streak">Maintain Streak</option>
+              <option value="level">Reach Level</option>
+              <option value="time">Learning Time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goalTarget">Target</label>
+            <input
+              type="text"
+              id="goalTarget"
+              placeholder="e.g., 5 lessons, Level 10, 7 days"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label for="goalDeadline">Deadline (Optional)</label>
+            <input type="date" id="goalDeadline" />
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Set Goal</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal('setGoalModal')"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Time Limit Modal -->
+    <div id="timeLimitModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Adjust Screen Time</h2>
+          <button class="close-modal" onclick="closeModal('timeLimitModal')">
+            ✕
+          </button>
+        </div>
+        <form onsubmit="setTimeLimit(event)">
+          <div class="form-group">
+            <label for="dailyLimit">Daily Limit (hours)</label>
+            <input
+              type="number"
+              id="dailyLimit"
+              min="0"
+              max="8"
+              step="0.5"
+              value="4"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label for="weeklyLimit">Weekly Limit (hours)</label>
+            <input
+              type="number"
+              id="weeklyLimit"
+              min="0"
+              max="40"
+              step="1"
+              value="20"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label for="breakReminder">Break Reminder (minutes)</label>
+            <input
+              type="number"
+              id="breakReminder"
+              min="15"
+              max="120"
+              step="15"
+              value="60"
+            />
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal('timeLimitModal')"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Switch Child
+      function switchChild() {
+        const select = document.getElementById("childSelect");
+        const childName =
+          select.options[select.selectedIndex].text.split(" (")[0];
+        alert(
+          `Switched to ${childName}'s dashboard. Data will update accordingly.`
+        );
+        // In a real app, this would load different data
+      }
+
+      // Toggle Switch
+      function toggleSwitch(element) {
+        element.classList.toggle("active");
+      }
+
+      // Modal Functions
+      function openAddChildModal() {
+        document.getElementById("addChildModal").classList.add("active");
+      }
+
+      function openSetGoalModal() {
+        document.getElementById("setGoalModal").classList.add("active");
+      }
+
+      function openTimeLimitModal() {
+        document.getElementById("timeLimitModal").classList.add("active");
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+      }
+
+      // Form Submissions
+      function addChild(event) {
+        event.preventDefault();
+        const name = document.getElementById("childName").value;
+        alert(`Child profile for ${name} has been created! 🎉`);
+        closeModal("addChildModal");
+      }
+
+      function setGoal(event) {
+        event.preventDefault();
+        const type = document.getElementById("goalType").value;
+        const target = document.getElementById("goalTarget").value;
+        alert(`Goal set: ${type} - ${target} 🎯`);
+        closeModal("setGoalModal");
+      }
+
+      function setTimeLimit(event) {
+        event.preventDefault();
+        const daily = document.getElementById("dailyLimit").value;
+        const weekly = document.getElementById("weeklyLimit").value;
+        alert(
+          `Time limits updated!\nDaily: ${daily}hrs, Weekly: ${weekly}hrs ⏰`
+        );
+        closeModal("timeLimitModal");
+      }
+
+      // Close modals on background click
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", function (e) {
+          if (e.target === this) {
+            this.classList.remove("active");
+          }
+        });
+      });
+
+      // Animate charts on load
+      window.addEventListener("load", () => {
+        const bars = document.querySelectorAll(".bar");
+        bars.forEach((bar) => {
+          const targetHeight = bar.style.height;
+          bar.style.height = "0%";
+          setTimeout(() => {
+            bar.style.height = targetHeight;
+          }, 300);
+        });
+
+        const progressBars = document.querySelectorAll(
+          ".progress-bar, .time-limit-fill"
+        );
+        progressBars.forEach((bar) => {
+          const targetWidth = bar.style.width;
+          bar.style.width = "0%";
+          setTimeout(() => {
+            bar.style.width = targetWidth;
+          }, 300);
+        });
+      });
+
+      // Report selector buttons
+      document.querySelectorAll(".report-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document
+            .querySelectorAll(".report-btn")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

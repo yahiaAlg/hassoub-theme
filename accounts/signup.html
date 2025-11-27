@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="signup.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="floating-shape shape-3"></div>
+      <div class="floating-shape shape-4"></div>
+    </div>
+
+    <!-- Signup Container -->
+    <div class="signup-container">
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <div class="brand-content">
+          <div class="logo-large">🚀</div>
+          <h1 class="brand-title">Join BizKids Today!</h1>
+          <p class="brand-subtitle">
+            Start your child's journey to financial literacy and
+            entrepreneurship
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">10K+</div>
+              <div class="stat-label">Young Learners</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">Lessons &amp; Games</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">95%</div>
+              <div class="stat-label">Parent Satisfaction</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Safe &amp; Secure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <div class="signup-header">
+          <h1>Create Your Account 🎉</h1>
+          <p>Get started with your free account today</p>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="alertMessage" class="alert">
+          <span class="alert-icon"></span>
+          <span id="alertText"></span>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+          <div class="progress-line" id="progressLine" style="width: 0%"></div>
+          <div class="step active" id="step1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Account Type</div>
+          </div>
+          <div class="step" id="step2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Your Info</div>
+          </div>
+          <div class="step" id="step3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Complete</div>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <form class="signup-form" onsubmit="handleSignup(event)">
+          <!-- Step 1: Account Type -->
+          <div class="form-step active" id="formStep1">
+            <div class="user-type-selector">
+              <div
+                class="type-option active"
+                onclick="selectUserType('kid')"
+                id="kidType"
+              >
+                <div class="type-icon">🎮</div>
+                <div class="type-label">Kid Account</div>
+                <div class="type-description">For ages 6-16</div>
+              </div>
+              <div
+                class="type-option"
+                onclick="selectUserType('parent')"
+                id="parentType"
+              >
+                <div class="type-icon">👨‍👩‍👧</div>
+                <div class="type-label">Parent Account</div>
+                <div class="type-description">Monitor &amp; guide</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="nextStep()">
+              <span>Continue</span>
+              <span>→</span>
+            </button>
+
+            <div class="divider">
+              <span>or sign up with</span>
+            </div>
+
+            <div class="social-signup">
+              <button
+                type="button"
+                class="btn-social"
+                onclick="socialSignup('google')"
+              >
+                <span>🔍</span>
+                <span>Google</span>
+              </button>
+              <button
+                type="button"
+                class="btn-social"
+                onclick="socialSignup('apple')"
+              >
+                <span>🍎</span>
+                <span>Apple</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Personal Information -->
+          <div class="form-step" id="formStep2">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input
+                    type="text"
+                    id="firstName"
+                    placeholder="First name"
+                    required=""
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input
+                    type="text"
+                    id="lastName"
+                    placeholder="Last name"
+                    required=""
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" id="ageGroup" style="display: none">
+              <label for="age">Age</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🎂</span>
+                <select id="age">
+                  <option value="">Select age</option>
+                  <option value="6">6 years old</option>
+                  <option value="7">7 years old</option>
+                  <option value="8">8 years old</option>
+                  <option value="9">9 years old</option>
+                  <option value="10">10 years old</option>
+                  <option value="11">11 years old</option>
+                  <option value="12">12 years old</option>
+                  <option value="13">13 years old</option>
+                  <option value="14">14 years old</option>
+                  <option value="15">15 years old</option>
+                  <option value="16">16 years old</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="your@email.com"
+                  required=""
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Create a strong password"
+                  required=""
+                  oninput="checkPasswordStrength()"
+                />
+                <span
+                  class="password-toggle"
+                  onclick="togglePassword('password')"
+                  >👁️</span
+                >
+              </div>
+              <div class="password-strength">
+                <div
+                  class="password-strength-bar"
+                  id="passwordStrengthBar"
+                ></div>
+              </div>
+              <div class="password-hint">
+                At least 8 characters with uppercase, lowercase, and numbers
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Confirm your password"
+                  required=""
+                />
+                <span
+                  class="password-toggle"
+                  onclick="togglePassword('confirmPassword')"
+                  >👁️</span
+                >
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms" required="" />
+              <label for="terms">
+                I agree to the <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="newsletter" />
+              <label for="newsletter">
+                Send me tips, updates, and special offers
+              </label>
+            </div>
+
+            <div class="btn-group">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="previousStep()"
+              >
+                <span>←</span>
+                <span>Back</span>
+              </button>
+              <button type="submit" class="btn btn-primary" id="signupBtn">
+                <span>Create Account</span>
+                <span>🚀</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Success -->
+          <div class="form-step" id="formStep3">
+            <div style="text-align: center; padding: 2rem 0">
+              <div style="font-size: 4rem; margin-bottom: 1rem">🎉</div>
+              <h2
+                style="
+                  font-size: 1.75rem;
+                  font-weight: 800;
+                  margin-bottom: 1rem;
+                "
+              >
+                Welcome to BizKids!
+              </h2>
+              <p style="color: var(--text-secondary); margin-bottom: 2rem">
+                Your account has been created successfully.
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick="goToDashboard()"
+              >
+                <span>Go to Dashboard</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-link">
+          Already have an account? <a href="login.html">Log in</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 1;
+      let selectedUserType = "kid";
+
+      function selectUserType(type) {
+        selectedUserType = type;
+        document.getElementById("kidType").classList.remove("active");
+        document.getElementById("parentType").classList.remove("active");
+        document.getElementById(type + "Type").classList.add("active");
+
+        // Show/hide age field based on user type
+        if (type === "kid") {
+          document.getElementById("ageGroup").style.display = "block";
+          document.getElementById("age").required = true;
+        } else {
+          document.getElementById("ageGroup").style.display = "none";
+          document.getElementById("age").required = false;
+        }
+      }
+
+      function nextStep() {
+        if (currentStep < 3) {
+          currentStep++;
+          updateSteps();
+        }
+      }
+
+      function previousStep() {
+        if (currentStep > 1) {
+          currentStep--;
+          updateSteps();
+        }
+      }
+
+      function updateSteps() {
+        // Update form steps
+        document
+          .querySelectorAll(".form-step")
+          .forEach((step) => step.classList.remove("active"));
+        document
+          .getElementById("formStep" + currentStep)
+          .classList.add("active");
+
+        // Update progress steps
+        for (let i = 1; i <= 3; i++) {
+          const step = document.getElementById("step" + i);
+          step.classList.remove("active", "completed");
+
+          if (i < currentStep) {
+            step.classList.add("completed");
+          } else if (i === currentStep) {
+            step.classList.add("active");
+          }
+        }
+
+        // Update progress line
+        const progressPercentage = ((currentStep - 1) / 2) * 100;
+        document.getElementById("progressLine").style.width =
+          progressPercentage + "%";
+      }
+
+      function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const toggle = field.nextElementSibling;
+
+        if (field.type === "password") {
+          field.type = "text";
+          toggle.textContent = "🙈";
+        } else {
+          field.type = "password";
+          toggle.textContent = "👁️";
+        }
+      }
+
+      function checkPasswordStrength() {
+        const password = document.getElementById("password").value;
+        const strengthBar = document.getElementById("passwordStrengthBar");
+
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+        if (/\d/.test(password)) strength++;
+        if (/[^a-zA-Z\d]/.test(password)) strength++;
+
+        strengthBar.className = "password-strength-bar";
+        if (strength <= 2) {
+          strengthBar.classList.add("strength-weak");
+        } else if (strength === 3) {
+          strengthBar.classList.add("strength-medium");
+        } else {
+          strengthBar.classList.add("strength-strong");
+        }
+      }
+
+      function showAlert(message, type) {
+        const alert = document.getElementById("alertMessage");
+        const alertText = document.getElementById("alertText");
+        const alertIcon = alert.querySelector(".alert-icon");
+
+        alert.className = "alert show alert-" + type;
+        alertText.textContent = message;
+        alertIcon.textContent = type === "success" ? "✓" : "⚠️";
+
+        setTimeout(() => {
+          alert.classList.remove("show");
+        }, 5000);
+      }
+
+      function handleSignup(event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const signupBtn = document.getElementById("signupBtn");
+
+        // Validate passwords match
+        if (password !== confirmPassword) {
+          showAlert("Passwords do not match!", "error");
+          return;
+        }
+
+        // Validate password strength
+        if (password.length < 8) {
+          showAlert("Password must be at least 8 characters long!", "error");
+          return;
+        }
+
+        // Add loading state
+        signupBtn.classList.add("btn-loading");
+        signupBtn.disabled = true;
+
+        // Simulate signup process
+        setTimeout(() => {
+          signupBtn.classList.remove("btn-loading");
+          signupBtn.disabled = false;
+
+          showAlert("Account created successfully!", "success");
+          nextStep(); // Go to success step
+        }, 2000);
+      }
+
+      function socialSignup(provider) {
+        showAlert(`Signing up with ${provider}... (Demo mode)`, "success");
+        setTimeout(() => {
+          currentStep = 3;
+          updateSteps();
+        }, 1500);
+      }
+
+      function goToDashboard() {
+        if (selectedUserType === "kid") {
+          window.location.href = "dashboard.html";
+        } else {
+          window.location.href = "parent-dashboard.html";
+        }
+      }
+
+      // Initialize
+      selectUserType("kid");
+    </script>
+  </body>
+</html>

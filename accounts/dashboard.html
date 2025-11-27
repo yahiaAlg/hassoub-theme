@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="dashboard.html" class="logo">🚀 BizKids</a>
+        <ul class="nav-links">
+          <li><a href="./dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="./learning-path.html">Learning Paths</a></li>
+          <li><a href="#">Games</a></li>
+          <li><a href="./leaderboard-achievements.html">Achievements</a></li>
+          <li><a href="./leaderboard-achievements.html">Leaderboard</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="user-avatar" onclick="goToProfile()">SK</div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <h1>Welcome back, Sarah! 👋</h1>
+          <p>
+            You're doing amazing! Keep up the great work on your learning
+            journey.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-info">
+            <h3>Current Level</h3>
+            <p>Level 5</p>
+            <small>↑ 20% from last week</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <h3>Total XP</h3>
+            <p>2,450</p>
+            <small>↑ 350 XP this week</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <h3>Day Streak</h3>
+            <p>7 Days</p>
+            <small>🎉 New record!</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <h3>Achievements</h3>
+            <p>12/50</p>
+            <small>↑ 2 new this week</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Left Column -->
+        <div>
+          <!-- Continue Learning -->
+          <div class="continue-learning">
+            <div class="section-header">
+              <h2>Continue Learning</h2>
+              <a href="learning-path.html" class="view-all">View All →</a>
+            </div>
+
+            <div class="current-lesson" onclick="goToLesson()">
+              <div class="lesson-icon-large">🏦</div>
+              <div class="lesson-details">
+                <h3>LESSON 3 • Money Management Basics</h3>
+                <h2>Saving Money</h2>
+                <div class="lesson-progress">
+                  <div class="progress-label">
+                    <span>You're halfway there!</span>
+                    <span>50%</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 50%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="goToLesson()">
+              Continue Lesson →
+            </button>
+          </div>
+
+          <!-- Recommended Paths -->
+          <div style="margin-top: 2rem">
+            <div class="section-header">
+              <h2>Recommended for You</h2>
+              <a href="#" class="view-all">View All →</a>
+            </div>
+            <div class="recommended-paths">
+              <a href="learning-path.html" class="path-card">
+                <div class="path-icon">💼</div>
+                <div class="path-info">
+                  <h3>Starting a Business</h3>
+                  <p>8 lessons • 4 hours • Beginner</p>
+                </div>
+              </a>
+              <a href="#" class="path-card">
+                <div class="path-icon">📊</div>
+                <div class="path-info">
+                  <h3>Understanding the Stock Market</h3>
+                  <p>10 lessons • 5 hours • Intermediate</p>
+                </div>
+              </a>
+              <a href="#" class="path-card">
+                <div class="path-icon">🌱</div>
+                <div class="path-info">
+                  <h3>Entrepreneurship 101</h3>
+                  <p>12 lessons • 6 hours • Beginner</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="recent-activity" style="margin-top: 2rem">
+            <div class="section-header">
+              <h2>Recent Activity</h2>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon">✅</div>
+                <div class="activity-content">
+                  <h4>Completed "Earning Money" lesson</h4>
+                  <p>Money Management Basics</p>
+                </div>
+                <span class="activity-time">2 hours ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">🏆</div>
+                <div class="activity-content">
+                  <h4>Earned "Money Master" badge</h4>
+                  <p>Completed 5 lessons in a row</p>
+                </div>
+                <span class="activity-time">1 day ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">📚</div>
+                <div class="activity-content">
+                  <h4>Started "Money Management Basics"</h4>
+                  <p>Learning Path</p>
+                </div>
+                <span class="activity-time">3 days ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="sidebar">
+          <!-- Daily Challenge -->
+          <div class="daily-challenge">
+            <div class="challenge-header">
+              <span class="challenge-badge">TODAY'S CHALLENGE</span>
+            </div>
+            <h3>Quiz Master Challenge</h3>
+            <p>Answer 5 quiz questions correctly to earn bonus XP!</p>
+            <div class="challenge-reward">
+              <span>🎁</span>
+              <span>Reward: 100 XP + Special Badge</span>
+            </div>
+            <button class="btn btn-warning" onclick="startChallenge()">
+              Start Challenge
+            </button>
+          </div>
+
+          <!-- Recent Achievements -->
+          <div class="achievements">
+            <h3>Recent Achievements</h3>
+            <div class="achievement-list">
+              <div class="achievement-item">
+                <div class="achievement-icon">🔥</div>
+                <div class="achievement-info">
+                  <h4>Week Warrior</h4>
+                  <p>7 day learning streak</p>
+                </div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">📚</div>
+                <div class="achievement-info">
+                  <h4>Quick Learner</h4>
+                  <p>Completed 5 lessons</p>
+                </div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">⭐</div>
+                <div class="achievement-info">
+                  <h4>Rising Star</h4>
+                  <p>Reached Level 5</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard -->
+          <div class="leaderboard">
+            <h3>Weekly Leaderboard</h3>
+            <div class="leaderboard-list">
+              <div class="leaderboard-item">
+                <div class="rank gold">1</div>
+                <div class="leader-avatar">MJ</div>
+                <div class="leader-info">
+                  <h4>Mike Johnson</h4>
+                  <p>Level 8</p>
+                </div>
+                <div class="leader-points">3,850 XP</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="rank silver">2</div>
+                <div class="leader-avatar">EW</div>
+                <div class="leader-info">
+                  <h4>Emma Wilson</h4>
+                  <p>Level 7</p>
+                </div>
+                <div class="leader-points">3,120 XP</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="rank bronze">3</div>
+                <div class="leader-avatar">JD</div>
+                <div class="leader-info">
+                  <h4>James Davis</h4>
+                  <p>Level 6</p>
+                </div>
+                <div class="leader-points">2,890 XP</div>
+              </div>
+              <div class="leaderboard-item current-user">
+                <div class="rank">4</div>
+                <div class="leader-avatar">SK</div>
+                <div class="leader-info">
+                  <h4>You (Sarah Kim)</h4>
+                  <p>Level 5</p>
+                </div>
+                <div class="leader-points">2,450 XP</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="rank">5</div>
+                <div class="leader-avatar">AB</div>
+                <div class="leader-info">
+                  <h4>Alex Brown</h4>
+                  <p>Level 5</p>
+                </div>
+                <div class="leader-points">2,280 XP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Navigation functions
+      function goToProfile() {
+        window.location.href = "profile.html";
+      }
+
+      function goToLesson() {
+        window.location.href = "lesson.html?id=lesson-3";
+      }
+
+      function startChallenge() {
+        alert("Challenge feature coming soon! 🎮");
+      }
+
+      // Animate progress bars on load
+      window.addEventListener("load", () => {
+        const progressBars = document.querySelectorAll(".progress-bar");
+        progressBars.forEach((bar) => {
+          const targetWidth = bar.style.width;
+          bar.style.width = "0%";
+          setTimeout(() => {
+            bar.style.width = targetWidth;
+          }, 300);
+        });
+      });
+
+      // Add hover effect to stats cards
+      const statCards = document.querySelectorAll(".stat-card");
+      statCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.transform = "translateY(-4px)";
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0)";
+        });
+      });
+    </script>
+  </body>
+</html>

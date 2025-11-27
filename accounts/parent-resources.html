@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resources - Parent Dashboard - BizKids</title>
+    <link rel="stylesheet" href="parent-resources.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <div class="header-top">
+          <a href="parent-dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+          </a>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search resources..." />
+          </div>
+        </div>
+
+        <div class="header-title">
+          <span class="header-icon">📚</span>
+          <div>
+            <h1>Parent Resources</h1>
+            <p class="header-subtitle">
+              Tools, guides, and tips to support your child's learning journey
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Categories -->
+      <div class="categories">
+        <button class="category-btn active">
+          <span>⭐</span>
+          <span>All Resources</span>
+        </button>
+        <button class="category-btn">
+          <span>📖</span>
+          <span>Guides</span>
+        </button>
+        <button class="category-btn">
+          <span>🎥</span>
+          <span>Videos</span>
+        </button>
+        <button class="category-btn">
+          <span>📊</span>
+          <span>Templates</span>
+        </button>
+        <button class="category-btn">
+          <span>💡</span>
+          <span>Tips &amp; Tricks</span>
+        </button>
+        <button class="category-btn">
+          <span>❓</span>
+          <span>FAQs</span>
+        </button>
+      </div>
+
+      <!-- Featured Resources -->
+      <div class="featured-section">
+        <h2 class="section-title">
+          <span>⭐</span>
+          <span>Featured Resources</span>
+        </h2>
+
+        <div class="featured-grid">
+          <div class="featured-card" onclick="alert('Opening resource...')">
+            <div
+              class="featured-image"
+              style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+            >
+              📚
+              <div class="featured-badge">NEW</div>
+            </div>
+            <div class="featured-content">
+              <h3 class="featured-title">
+                Complete Parent's Guide to Financial Literacy
+              </h3>
+              <p class="featured-description">
+                A comprehensive guide to teaching kids about money management,
+                from basic concepts to advanced topics.
+              </p>
+              <div class="featured-meta">
+                <div class="meta-item">
+                  <span>📄</span>
+                  <span>48 pages</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>2 hour read</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-card" onclick="alert('Opening resource...')">
+            <div
+              class="featured-image"
+              style="background: linear-gradient(135deg, #ec4899, #f43f5e)"
+            >
+              🎥
+              <div class="featured-badge">POPULAR</div>
+            </div>
+            <div class="featured-content">
+              <h3 class="featured-title">Video: Teaching Budgeting to Kids</h3>
+              <p class="featured-description">
+                Expert tips and practical activities to help children understand
+                budgeting in a fun, engaging way.
+              </p>
+              <div class="featured-meta">
+                <div class="meta-item">
+                  <span>🎬</span>
+                  <span>Video</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>25 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-card" onclick="alert('Opening resource...')">
+            <div
+              class="featured-image"
+              style="background: linear-gradient(135deg, #f59e0b, #fb923c)"
+            >
+              📊
+            </div>
+            <div class="featured-content">
+              <h3 class="featured-title">Printable Activity Worksheets</h3>
+              <p class="featured-description">
+                Fun worksheets and activities to reinforce learning concepts at
+                home. Includes answer keys.
+              </p>
+              <div class="featured-meta">
+                <div class="meta-item">
+                  <span>📄</span>
+                  <span>20 worksheets</span>
+                </div>
+                <div class="meta-item">
+                  <span>⬇️</span>
+                  <span>Downloadable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Start Guide -->
+      <div class="guides-section">
+        <h2 class="section-title">
+          <span>🚀</span>
+          <span>Quick Start Guide</span>
+        </h2>
+
+        <div class="guide-card" onclick="alert('Opening step 1...')">
+          <div class="guide-number">1</div>
+          <div class="guide-content">
+            <h4>Set Up Your Family Profile</h4>
+            <p>
+              Add your children, set their ages and learning levels, and
+              customize their learning paths.
+            </p>
+          </div>
+          <div class="guide-arrow">→</div>
+        </div>
+
+        <div class="guide-card" onclick="alert('Opening step 2...')">
+          <div class="guide-number">2</div>
+          <div class="guide-content">
+            <h4>Explore the Curriculum</h4>
+            <p>
+              Review available modules and choose the best starting point for
+              each child based on their knowledge.
+            </p>
+          </div>
+          <div class="guide-arrow">→</div>
+        </div>
+
+        <div class="guide-card" onclick="alert('Opening step 3...')">
+          <div class="guide-number">3</div>
+          <div class="guide-content">
+            <h4>Set Learning Goals</h4>
+            <p>
+              Define daily or weekly goals to keep your children motivated and
+              on track with their learning.
+            </p>
+          </div>
+          <div class="guide-arrow">→</div>
+        </div>
+
+        <div class="guide-card" onclick="alert('Opening step 4...')">
+          <div class="guide-number">4</div>
+          <div class="guide-content">
+            <h4>Monitor Progress</h4>
+            <p>
+              Use the dashboard to track activity, view reports, and celebrate
+              achievements with your children.
+            </p>
+          </div>
+          <div class="guide-arrow">→</div>
+        </div>
+      </div>
+
+      <!-- Resources Grid -->
+      <div>
+        <h2 class="section-title">
+          <span>📚</span>
+          <span>All Resources</span>
+        </h2>
+
+        <div class="resources-grid">
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">💰</div>
+            <div class="resource-type">Guide</div>
+            <h3 class="resource-title">Teaching Kids About Earning Money</h3>
+            <p class="resource-description">
+              Learn how to introduce concepts of work and earning through
+              age-appropriate chores and projects.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>15 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">🎮</div>
+            <div class="resource-type">Video</div>
+            <h3 class="resource-title">Making Learning Fun with Games</h3>
+            <p class="resource-description">
+              Discover how educational games can reinforce business concepts
+              while keeping kids engaged.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>🎥</span>
+                <span>18 minutes</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Watch Now</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">📊</div>
+            <div class="resource-type">Template</div>
+            <h3 class="resource-title">Family Budget Template</h3>
+            <p class="resource-description">
+              A printable template to help your family create and track a
+              household budget together.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>📄</span>
+                <span>PDF</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Download</span>
+                <span>⬇️</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">🎯</div>
+            <div class="resource-type">Guide</div>
+            <h3 class="resource-title">Setting SMART Goals with Kids</h3>
+            <p class="resource-description">
+              Help your children set and achieve meaningful goals using the
+              SMART framework.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>12 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">🏪</div>
+            <div class="resource-type">Activity</div>
+            <h3 class="resource-title">Start a Mini Business at Home</h3>
+            <p class="resource-description">
+              Step-by-step guide to help kids launch their first small business
+              project.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>20 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">💡</div>
+            <div class="resource-type">Tips</div>
+            <h3 class="resource-title">10 Ways to Motivate Young Learners</h3>
+            <p class="resource-description">
+              Practical tips to keep children excited about learning and
+              developing new skills.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>8 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">📈</div>
+            <div class="resource-type">Guide</div>
+            <h3 class="resource-title">Understanding Progress Reports</h3>
+            <p class="resource-description">
+              Learn how to interpret your child's progress reports and use
+              insights effectively.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>10 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">🎨</div>
+            <div class="resource-type">Activity</div>
+            <h3 class="resource-title">Creative Money Lessons</h3>
+            <p class="resource-description">
+              Fun, hands-on activities to teach financial concepts through art
+              and crafts.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>15 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card" onclick="alert('Opening resource...')">
+            <div class="resource-icon">🤝</div>
+            <div class="resource-type">Guide</div>
+            <h3 class="resource-title">Family Money Conversations</h3>
+            <p class="resource-description">
+              Tips for having age-appropriate conversations about money with
+              your children.
+            </p>
+            <div class="resource-footer">
+              <div class="resource-duration">
+                <span>⏱️</span>
+                <span>12 min read</span>
+              </div>
+              <a href="#" class="resource-link">
+                <span>Read More</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2 class="section-title">
+          <span>❓</span>
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>How do I track my child's progress?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            You can track your child's progress through the Reports &amp;
+            Analytics page. You'll find detailed insights on learning time,
+            completed lessons, quiz scores, and achievements. Weekly email
+            summaries are also sent to keep you informed.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>What age group is BizKids suitable for?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            BizKids is designed for children ages 6-14. Our curriculum is
+            divided into age-appropriate modules, with content tailored to
+            different learning levels. Younger children focus on basic concepts,
+            while older kids explore more advanced business and financial
+            topics.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>How much screen time does the program require?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            We recommend 20-30 minutes of learning per day. The platform
+            includes built-in screen time limits that you can customize. Many
+            activities also have offline components to balance digital and
+            hands-on learning.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>Can I add multiple children to one account?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes! Your subscription allows you to add multiple children depending
+            on your plan. Each child gets their own personalized learning path,
+            progress tracking, and achievement system.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>Are there printable resources available?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            Absolutely! We offer a variety of printable worksheets, activity
+            sheets, templates, and guides. These complement the digital lessons
+            and provide opportunities for offline learning and family
+            activities.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div
+            class="faq-question"
+            onclick="this.parentElement.classList.toggle('active')"
+          >
+            <span>How do I cancel my subscription?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            You can cancel your subscription anytime from the Settings page
+            under Subscription &amp; Billing. Your access will continue until
+            the end of your current billing period. No cancellation fees apply.
+          </div>
+        </div>
+      </div>
+
+      <!-- Help Section -->
+      <div class="help-section">
+        <div class="help-icon">💬</div>
+        <h2 class="help-title">Need More Help?</h2>
+        <p class="help-description">
+          Our support team is here to help you make the most of BizKids
+        </p>
+        <div class="help-buttons">
+          <button
+            class="btn btn-primary"
+            onclick="alert('Opening live chat...')"
+          >
+            <span>💬</span>
+            <span>Start Live Chat</span>
+          </button>
+          <button
+            class="btn btn-secondary"
+            onclick="alert('Opening email form...')"
+          >
+            <span>✉️</span>
+            <span>Email Support</span>
+          </button>
+          <button
+            class="btn btn-secondary"
+            onclick="alert('Opening help center...')"
+          >
+            <span>📖</span>
+            <span>Visit Help Center</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Category filtering
+      document.querySelectorAll(".category-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document
+            .querySelectorAll(".category-btn")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.querySelector(".search-box input");
+      searchInput.addEventListener("input", function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        // In a real application, this would filter the resources
+        console.log("Searching for:", searchTerm);
+      });
+    </script>
+  </body>
+</html>

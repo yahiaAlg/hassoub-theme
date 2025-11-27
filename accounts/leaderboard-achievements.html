@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rewards &amp; Achievements - BizKids Learning Platform</title>
+    <link rel="stylesheet" href="leaderboard.css" />
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <div class="header-top">
+          <a href="dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+
+        <div class="header-title">
+          <span class="header-icon">🏆</span>
+          <div>
+            <h1>Rewards &amp; Progress</h1>
+            <p class="header-subtitle">
+              Track your achievements and see how you rank!
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-value">2,450</div>
+            <div class="stat-label">Total Points</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Achievements</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Level 7</div>
+            <div class="stat-label">Current Level</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">#42</div>
+            <div class="stat-label">Global Rank</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Tab Navigation -->
+      <div class="tab-navigation">
+        <button class="nav-tab active" onclick="switchSection('achievements')">
+          <span>🏆</span>
+          <span>Achievements</span>
+        </button>
+        <button class="nav-tab" onclick="switchSection('leaderboard')">
+          <span>📊</span>
+          <span>Leaderboard</span>
+        </button>
+        <button class="nav-tab" onclick="switchSection('progress')">
+          <span>📈</span>
+          <span>My Progress</span>
+        </button>
+      </div>
+
+      <!-- Achievements Section -->
+      <div class="content-section active" id="achievementsSection">
+        <div class="badges-showcase">
+          <div class="showcase-header">
+            <h2>Your Badges</h2>
+            <div class="badge-filter">
+              <button class="filter-btn active" onclick="filterBadges('all')">
+                All
+              </button>
+              <button class="filter-btn" onclick="filterBadges('earned')">
+                Earned
+              </button>
+              <button class="filter-btn" onclick="filterBadges('locked')">
+                Locked
+              </button>
+            </div>
+          </div>
+
+          <div class="achievements-grid" id="achievementsGrid">
+            <!-- Earned Achievement -->
+            <div class="achievement-card" data-status="earned">
+              <div class="achievement-category">Learning</div>
+              <div class="achievement-badge">🎓</div>
+              <h3 class="achievement-name">First Steps</h3>
+              <p class="achievement-description">Complete your first lesson</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 100%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Completed!</span>
+                <span>1/1</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+50 Points</span>
+              </div>
+            </div>
+
+            <!-- In Progress -->
+            <div class="achievement-card" data-status="earned">
+              <div class="achievement-category">Learning</div>
+              <div class="achievement-badge">📚</div>
+              <h3 class="achievement-name">Bookworm</h3>
+              <p class="achievement-description">Complete 5 lessons</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 60%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>In Progress</span>
+                <span>3/5</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+100 Points</span>
+              </div>
+            </div>
+
+            <!-- Earned Achievement -->
+            <div class="achievement-card" data-status="earned">
+              <div class="achievement-category">Quizzes</div>
+              <div class="achievement-badge">💯</div>
+              <h3 class="achievement-name">Perfect Score</h3>
+              <p class="achievement-description">Get 100% on a quiz</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 100%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Completed!</span>
+                <span>1/1</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+75 Points</span>
+              </div>
+            </div>
+
+            <!-- Locked Achievement -->
+            <div class="achievement-card locked" data-status="locked">
+              <div class="achievement-category">Streak</div>
+              <div class="achievement-badge">🔥</div>
+              <h3 class="achievement-name">On Fire!</h3>
+              <p class="achievement-description">Maintain a 7-day streak</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 43%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Locked</span>
+                <span>3/7</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+150 Points</span>
+              </div>
+            </div>
+
+            <!-- Earned Achievement -->
+            <div class="achievement-card" data-status="earned">
+              <div class="achievement-category">Skills</div>
+              <div class="achievement-badge">💰</div>
+              <h3 class="achievement-name">Money Master</h3>
+              <p class="achievement-description">
+                Complete all Money Basics lessons
+              </p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 100%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Completed!</span>
+                <span>4/4</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+200 Points</span>
+              </div>
+            </div>
+
+            <!-- Locked Achievement -->
+            <div class="achievement-card locked" data-status="locked">
+              <div class="achievement-category">Skills</div>
+              <div class="achievement-badge">🏪</div>
+              <h3 class="achievement-name">Business Builder</h3>
+              <p class="achievement-description">
+                Complete all Business Basics lessons
+              </p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 25%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Locked</span>
+                <span>1/4</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+200 Points</span>
+              </div>
+            </div>
+
+            <!-- Earned Achievement -->
+            <div class="achievement-card" data-status="earned">
+              <div class="achievement-category">Practice</div>
+              <div class="achievement-badge">🎯</div>
+              <h3 class="achievement-name">Practice Makes Perfect</h3>
+              <p class="achievement-description">
+                Complete 10 practice exercises
+              </p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 100%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Completed!</span>
+                <span>10/10</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+125 Points</span>
+              </div>
+            </div>
+
+            <!-- Locked Achievement -->
+            <div class="achievement-card locked" data-status="locked">
+              <div class="achievement-category">Social</div>
+              <div class="achievement-badge">👥</div>
+              <h3 class="achievement-name">Team Player</h3>
+              <p class="achievement-description">Complete a group project</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 0%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Locked</span>
+                <span>0/1</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+250 Points</span>
+              </div>
+            </div>
+
+            <!-- Locked Achievement -->
+            <div class="achievement-card locked" data-status="locked">
+              <div class="achievement-category">Special</div>
+              <div class="achievement-badge">🌟</div>
+              <h3 class="achievement-name">Rising Star</h3>
+              <p class="achievement-description">Reach Level 10</p>
+              <div class="achievement-progress">
+                <div class="achievement-progress-bar" style="width: 70%"></div>
+              </div>
+              <div class="achievement-meta">
+                <span>Locked</span>
+                <span>7/10</span>
+              </div>
+              <div class="achievement-reward">
+                <span>⭐</span>
+                <span>+500 Points</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Section -->
+      <div class="content-section" id="leaderboardSection">
+        <div class="leaderboard-container">
+          <div class="leaderboard-header">
+            <h2>🏆 Global Leaderboard</h2>
+            <p>See how you stack up against other BizKids!</p>
+            <div class="leaderboard-filters">
+              <select onchange="filterLeaderboard(this.value)">
+                <option value="global">Global</option>
+                <option value="friends">Friends</option>
+                <option value="class">My Class</option>
+              </select>
+              <select onchange="filterTimeframe(this.value)">
+                <option value="all-time">All Time</option>
+                <option value="month">This Month</option>
+                <option value="week">This Week</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Top 3 Podium -->
+          <div class="podium">
+            <div class="podium-place second">
+              <div class="podium-rank">2</div>
+              <div class="podium-avatar">SM</div>
+              <div class="podium-name">Sarah M.</div>
+              <div class="podium-points">2,890 points</div>
+              <div class="podium-base">
+                <div style="font-size: 0.875rem">Level 8</div>
+              </div>
+            </div>
+
+            <div class="podium-place first">
+              <div class="podium-rank">1</div>
+              <div class="podium-avatar">
+                <span class="podium-crown">👑</span>
+                AJ
+              </div>
+              <div class="podium-name">Alex J.</div>
+              <div class="podium-points">3,245 points</div>
+              <div class="podium-base">
+                <div style="font-size: 0.875rem">Level 9</div>
+              </div>
+            </div>
+
+            <div class="podium-place third">
+              <div class="podium-rank">3</div>
+              <div class="podium-avatar">TL</div>
+              <div class="podium-name">Taylor L.</div>
+              <div class="podium-points">2,675 points</div>
+              <div class="podium-base">
+                <div style="font-size: 0.875rem">Level 7</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard List -->
+          <div class="leaderboard-list">
+            <div class="leaderboard-item">
+              <div class="leaderboard-rank">4</div>
+              <div class="leaderboard-avatar">MK</div>
+              <div class="leaderboard-info">
+                <div class="leaderboard-name">Maya K.</div>
+                <div class="leaderboard-level">Level 7</div>
+              </div>
+              <div class="leaderboard-stats">
+                <div class="stat-item">
+                  <div class="stat-item-value">2,520</div>
+                  <div class="stat-item-label">Points</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">15</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item">
+              <div class="leaderboard-rank">5</div>
+              <div class="leaderboard-avatar">JR</div>
+              <div class="leaderboard-info">
+                <div class="leaderboard-name">Jordan R.</div>
+                <div class="leaderboard-level">Level 7</div>
+              </div>
+              <div class="leaderboard-stats">
+                <div class="stat-item">
+                  <div class="stat-item-value">2,480</div>
+                  <div class="stat-item-label">Points</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">14</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item current-user">
+              <div class="leaderboard-rank">42</div>
+              <div class="leaderboard-avatar">YOU</div>
+              <div class="leaderboard-info">
+                <div class="leaderboard-name">You (Chris P.) 🌟</div>
+                <div class="leaderboard-level">Level 7</div>
+              </div>
+              <div class="leaderboard-stats">
+                <div class="stat-item">
+                  <div class="stat-item-value">2,450</div>
+                  <div class="stat-item-label">Points</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">12</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item">
+              <div class="leaderboard-rank">43</div>
+              <div class="leaderboard-avatar">EB</div>
+              <div class="leaderboard-info">
+                <div class="leaderboard-name">Emma B.</div>
+                <div class="leaderboard-level">Level 6</div>
+              </div>
+              <div class="leaderboard-stats">
+                <div class="stat-item">
+                  <div class="stat-item-value">2,440</div>
+                  <div class="stat-item-label">Points</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">11</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item">
+              <div class="leaderboard-rank">44</div>
+              <div class="leaderboard-avatar">LM</div>
+              <div class="leaderboard-info">
+                <div class="leaderboard-name">Liam M.</div>
+                <div class="leaderboard-level">Level 6</div>
+              </div>
+              <div class="leaderboard-stats">
+                <div class="stat-item">
+                  <div class="stat-item-value">2,420</div>
+                  <div class="stat-item-label">Points</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">11</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="content-section" id="progressSection">
+        <div class="progress-dashboard">
+          <!-- Level Progress -->
+          <div class="progress-card">
+            <h2>⭐ Your Level</h2>
+            <div class="level-progress">
+              <div class="level-badge">
+                <div class="level-number">7</div>
+                <div class="level-label">Level</div>
+              </div>
+              <div class="xp-bar">
+                <div class="xp-bar-container">
+                  <div class="xp-bar-fill" style="width: 65%">
+                    1,950 / 3,000 XP
+                  </div>
+                </div>
+                <div class="xp-text">1,050 XP until Level 8</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Progress -->
+          <div class="progress-card">
+            <h2>💪 Skill Mastery</h2>
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-icon">💰</div>
+                <div class="skill-content">
+                  <div class="skill-header">
+                    <span class="skill-name">Money Management</span>
+                    <span class="skill-percentage">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-icon">🏪</div>
+                <div class="skill-content">
+                  <div class="skill-header">
+                    <span class="skill-name">Business Basics</span>
+                    <span class="skill-percentage">45%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: 45%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-icon">📊</div>
+                <div class="skill-content">
+                  <div class="skill-header">
+                    <span class="skill-name">Financial Literacy</span>
+                    <span class="skill-percentage">60%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: 60%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-icon">💡</div>
+                <div class="skill-content">
+                  <div class="skill-header">
+                    <span class="skill-name">Entrepreneurship</span>
+                    <span class="skill-percentage">30%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: 30%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-icon">🎯</div>
+                <div class="skill-content">
+                  <div class="skill-header">
+                    <span class="skill-name">Goal Setting</span>
+                    <span class="skill-percentage">70%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: 70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Streak -->
+          <div class="progress-card">
+            <h2>🔥 Activity Streak</h2>
+            <div style="text-align: center; margin-bottom: 1.5rem">
+              <div
+                style="
+                  font-size: 3rem;
+                  font-weight: 800;
+                  color: var(--primary-color);
+                "
+              >
+                3 Days
+              </div>
+              <div style="color: var(--text-secondary)">
+                Keep it up! Your longest streak was 7 days.
+              </div>
+            </div>
+            <div class="activity-chart">
+              <div class="activity-day">
+                <div class="day-label">Mon</div>
+                <div>✓</div>
+              </div>
+              <div class="activity-day active">
+                <div class="day-label">Tue</div>
+                <div>✓</div>
+              </div>
+              <div class="activity-day active">
+                <div class="day-label">Wed</div>
+                <div>✓</div>
+              </div>
+              <div class="activity-day active">
+                <div class="day-label">Thu</div>
+                <div>🔥</div>
+              </div>
+              <div class="activity-day">
+                <div class="day-label">Fri</div>
+                <div>-</div>
+              </div>
+              <div class="activity-day">
+                <div class="day-label">Sat</div>
+                <div>-</div>
+              </div>
+              <div class="activity-day">
+                <div class="day-label">Sun</div>
+                <div>-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Milestones -->
+          <div class="progress-card">
+            <h2>🎯 Learning Milestones</h2>
+            <div class="milestones-timeline">
+              <div class="milestone completed">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                  <div class="milestone-header">
+                    <div class="milestone-title">🎓 Completed First Lesson</div>
+                    <div class="milestone-date">Nov 10, 2025</div>
+                  </div>
+                  <p style="color: var(--text-secondary); font-size: 0.875rem">
+                    Started your learning journey with "Understanding Money"
+                  </p>
+                </div>
+              </div>
+
+              <div class="milestone completed">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                  <div class="milestone-header">
+                    <div class="milestone-title">💯 First Perfect Quiz</div>
+                    <div class="milestone-date">Nov 15, 2025</div>
+                  </div>
+                  <p style="color: var(--text-secondary); font-size: 0.875rem">
+                    Achieved 100% on the Money Basics quiz
+                  </p>
+                </div>
+              </div>
+
+              <div class="milestone completed">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                  <div class="milestone-header">
+                    <div class="milestone-title">⭐ Reached Level 5</div>
+                    <div class="milestone-date">Nov 20, 2025</div>
+                  </div>
+                  <p style="color: var(--text-secondary); font-size: 0.875rem">
+                    Earned 1,500 total points and unlocked new content
+                  </p>
+                </div>
+              </div>
+
+              <div class="milestone">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                  <div class="milestone-header">
+                    <div class="milestone-title">🏆 Complete Money Module</div>
+                    <div class="milestone-date">In Progress</div>
+                  </div>
+                  <p style="color: var(--text-secondary); font-size: 0.875rem">
+                    75% complete - 3 more lessons to go!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Section Switching
+      function switchSection(section) {
+        // Update navigation tabs
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        // Update content sections
+        document.querySelectorAll(".content-section").forEach((content) => {
+          content.classList.remove("active");
+        });
+        document.getElementById(section + "Section").classList.add("active");
+      }
+
+      // Badge Filtering
+      function filterBadges(filter) {
+        // Update filter buttons
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        // Filter achievements
+        const achievements = document.querySelectorAll(".achievement-card");
+        achievements.forEach((achievement) => {
+          const status = achievement.getAttribute("data-status");
+          if (filter === "all") {
+            achievement.style.display = "block";
+          } else if (filter === "earned" && status === "earned") {
+            achievement.style.display = "block";
+          } else if (filter === "locked" && status === "locked") {
+            achievement.style.display = "block";
+          } else {
+            achievement.style.display = "none";
+          }
+        });
+      }
+
+      // Leaderboard Filtering
+      function filterLeaderboard(filter) {
+        console.log("Filtering leaderboard by:", filter);
+        // In a real application, this would fetch filtered data from the server
+      }
+
+      function filterTimeframe(timeframe) {
+        console.log("Filtering by timeframe:", timeframe);
+        // In a real application, this would fetch data for the selected timeframe
+      }
+
+      // Animate progress bars on load
+      window.addEventListener("load", () => {
+        const progressBars = document.querySelectorAll(
+          ".achievement-progress-bar, .skill-bar-fill, .xp-bar-fill"
+        );
+        progressBars.forEach((bar) => {
+          const width = bar.style.width;
+          bar.style.width = "0%";
+          setTimeout(() => {
+            bar.style.width = width;
+          }, 100);
+        });
+      });
+
+      // Add hover effect for achievement cards
+      document.querySelectorAll(".achievement-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          if (!this.classList.contains("locked")) {
+            // Show achievement details (could open a modal)
+            console.log(
+              "Achievement clicked:",
+              this.querySelector(".achievement-name").textContent
+            );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
